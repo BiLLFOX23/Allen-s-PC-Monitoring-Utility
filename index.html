@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="eESDK7sBgF9WFFphYhhgZPfaRRPpF-x0euX88O0C924" />
 <meta name="description" content="Allen's PC Monitoring Utility (APM): free Windows hardware monitor with stress tests, benchmarks and game reports.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Allen's PC Monitoring Utility (APM) – Free Download">
+<meta property="og:description" content="Free Windows hardware monitor with stress tests, benchmarks and game reports.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ff9132'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='20' font-weight='bold' text-anchor='middle' fill='%2314110d'%3EA%3C/text%3E%3C/svg%3E">
 <title>Allen's PC Monitoring Utility (APM) – Free Download</title>
 <style>
 :root{color-scheme:dark;--bg:#12141b;--panel:#1c1f29;--line:#303442;--text:#e8eaf0;--mute:#a4a9b8;--orange:#ff9132;--green:#22d36b}
@@ -14,10 +18,10 @@ body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Segoe UI",sy
 .wrap{max-width:1040px;margin:auto;padding:0 20px}
 a{color:var(--orange)}
 a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
-nav{display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding-top:18px;padding-bottom:18px}
+nav.wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding-top:18px;padding-bottom:18px}
 nav b{margin-right:auto;color:var(--orange);font-size:1.3rem}
 nav a{color:var(--text);text-decoration:none}
-header{padding-top:40px;text-align:center}
+header.wrap{padding-top:40px;text-align:center}
 h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.1;margin:0 auto 16px;max-width:15em}
 h2{font-size:clamp(1.6rem,3.5vw,2.2rem);line-height:1.2;margin:0 0 20px}
 h3{margin:0 0 4px;color:var(--orange);font-size:1.1rem}
@@ -42,19 +46,25 @@ blockquote{margin:0;border-left:4px solid var(--orange);padding-left:24px;font-s
 details{border-bottom:1px solid var(--line);padding:14px 0}
 summary{cursor:pointer;font-weight:600}
 details p{margin:10px 0 0;color:var(--mute)}
-footer{margin-top:80px;border-top:1px solid var(--line);padding:32px 0 48px;color:var(--mute);font-size:.95rem}
+footer.wrap{margin-top:80px;border-top:1px solid var(--line);padding:32px 0 48px;color:var(--mute);font-size:.95rem}
 ol{padding-left:22px;max-width:44em}
 li{margin-bottom:8px}
 .ok{color:var(--green)}
+section{scroll-margin-top:16px}
+h4{margin:20px 0 8px;color:var(--orange);font-size:1.05rem}
+.facts{color:var(--mute);font-size:.95rem;margin-top:12px}
+#latest li{max-width:44em}
 </style>
 </head>
 <body>
-<nav class="wrap"><b>APM Utility</b><a href="#features">Features</a><a href="#latest">What’s new</a><a href="#story">My story</a><a href="#download">Download</a><a href="#contact">Contact</a></nav>
+<nav class="wrap"><b>APM Utility</b><a href="#features">Features</a><a href="#latest">What’s new</a><a href="#story">My story</a><a href="#download">Download</a><a href="#install">Install</a><a href="#how-to-update">Update</a><a href="#faq">Questions</a><a href="#contact">Contact</a></nav>
 
 <header class="wrap">
   <h1>Your whole PC, in one window.</h1>
   <p class="lead">Allen's PC Monitoring Utility (APM) is a free Windows app that watches your hardware, tests it, benchmarks it and records it.</p>
+  <p class="lead">Free at the moment. My way of giving back to the PC community, especially my best friends.</p>
   <a class="btn" href="#download">Get APM</a><a class="btn alt" href="#story">See how it started</a>
+  <p class="facts">Windows 10 and 11 · About 50 MB of storage or less · Works offline</p>
   <img src="apm-latest.png" width="1730" height="939" alt="APM Utility dashboard showing power draw, CPU, GPU, RAM, motherboard and storage readings">
 </header>
 
@@ -69,7 +79,7 @@ li{margin-bottom:8px}
     <div><h3>Recording and game reports</h3><p>Record a session, mark moments with notes and look back at your game history.</p></div>
     <div><h3>Health reports</h3><p>Alerts for problems, plain <b class="ok">GOOD</b> labels and a PC settings checkup.</p></div>
     <div><h3>AI buddy</h3><p>A chat assistant that runs on your own PC through Ollama.</p></div>
-    <div><h3>Your style</h3><p>Classic, Modern and Retro looks, plus EZ Mode.</p></div>
+    <div><h3>Your style</h3><p>Lots of themes, including Classic, Modern and Retro, plus EZ Mode.</p></div>
     <div><h3>And more</h3><p>App usage, PC specs, fans and battery, search and a Developer Console.</p></div>
   </div>
 </section>
@@ -89,44 +99,56 @@ li{margin-bottom:8px}
 
 <!-- ========== LATEST UPDATE: START ==========
      When you release a new version:
-     1. Change the list below. One <li>...</li> line = one feature or fix.
-     2. Change VERSION near the bottom of this file (the title here updates by itself).
+     1. Change the lists below. One <li>...</li> line = one feature or fix.
+     2. Change the version number here and in the "Existing user" box under Download.
+     3. In that same Download section, paste the new file ID into each link.
 -->
 <section id="latest">
-  <h2>What’s new in version <span class="version"></span></h2>
+  <h2>What’s new in version 12.26.V72</h2>
+  <h4>New</h4>
   <ul>
-  <li>Automatic game recording is now on by default, and every change to this setting asks you to confirm</li>
-  <li>Ollama no longer opens its own window when the PC starts; APM runs it quietly in the background</li>
-  <li><b>NEW:</b> record games automatically when they start</li>
-  <li><b>FIX:</b> in Classic, scrolling Options no longer changes settings by accident</li>
-  <li>The Record button is on by default, and turning game detection off or on now asks you to confirm</li>
-  <li>Game detection rebuilt: windowed games are detected too, the panel stays after a recording, and GMM starts when you record</li>
-  <li><b>FIX:</b> games outside the usual launcher folders are now detected when they run borderless or full screen</li>
-  <li>About the Software now links to the APM website, to the story of how it started</li>
-  <li>The creator details are now encrypted</li>
-  <li>Dev Console uses much less work and memory; function tracing is now off until you turn it on</li>
-  <li>Dev Console: a color for each function, a dark terminal screen, and scrolling up no longer jumps back down</li>
-  <li>Classic: the Dev Console button now sits under the GMM button</li>
-  <li><b>NEW:</b> Developer Console shows live calculations, alert rules, function calls, AI prompts and the code behind them</li>
-  <li>The GMM window and overlay now match your selected theme</li>
-  <li>Game History can open the interactive graph of each session recorded from this version on</li>
-  <li>New graph views: All readings overlaid, and FPS vs Watts</li>
-  <li>Game recordings now measure FPS: average, highest, lowest and 1% low, in the report and the Excel (CSV) files</li>
-  <li>New interactive graph after a recording: FPS, temperatures and load. Wheel to zoom, drag to move, double-click to reset</li>
-  <li>Game detection now follows fast exits and restarts: the next game is picked up in about a second</li>
-  <li>New games are recognized without restarting APM, in fullscreen, borderless or windowed mode</li>
-  <li>GMM has two faster sample rates: 0.1 and 0.15 seconds</li>
-  <li>GMM now shows one FPS number, with generated frames included when frame generation is on.</li>
-  <li><b>FIX:</b> the mouse pointer should no longer flicker while GMM is running.</li>
+    <li>Record games automatically when they start</li>
+    <li>Developer Console shows live calculations, alert rules, function calls, AI prompts and the code behind them</li>
+    <li>Game recordings now measure FPS (average, highest, lowest and 1% low) in the report and the Excel (CSV) files</li>
+    <li>Interactive graph after a recording for FPS, temperatures and load: use the wheel to zoom, drag to move and double-click to reset</li>
+    <li>New graph views: all readings overlaid, and FPS vs. watts</li>
   </ul>
+  <h4>Improved</h4>
+  <ul>
+    <li>Automatic game recording is now on by default, and every change to this setting asks you to confirm</li>
+    <li>The Record button is on by default, and turning game detection off or on now asks you to confirm</li>
+    <li>Ollama no longer opens its own window when the PC starts; APM runs it quietly in the background</li>
+    <li>Game detection was rebuilt: windowed games are detected too, the panel stays after a recording, and GMM starts when you record</li>
+  </ul>
+  <h4>Fixed</h4>
+  <ul>
+    <li>In Classic, scrolling in Options no longer changes settings by accident</li>
+    <li>Games outside the usual launcher folders are now detected when they run borderless or full screen</li>
+    <li>The mouse pointer should no longer flicker while GMM is running</li>
+  </ul>
+  <details><summary>See more changes</summary>
+  <ul>
+    <li>Game detection now follows fast exits and restarts, so the next game is picked up in about a second</li>
+    <li>New games are recognized without restarting APM, in full screen, borderless or windowed mode</li>
+    <li>Game History can open the interactive graph of each session recorded from this version on</li>
+    <li>GMM has two faster sample rates: 0.1 and 0.15 seconds</li>
+    <li>GMM now shows one FPS number, including generated frames when frame generation is on</li>
+    <li>The GMM window and overlay now match your selected theme</li>
+    <li>About the Software now links to the story of how APM started, on this website</li>
+    <li>The creator details are now encrypted</li>
+    <li>Developer Console uses much less work and memory; function tracing is off until you turn it on</li>
+    <li>Developer Console has a color for each function and a dark terminal screen, and scrolling up no longer jumps back down</li>
+    <li>In Classic, the Developer Console button now sits under the GMM button</li>
+  </ul>
+  </details>
 </section>
 <!-- ========== LATEST UPDATE: END ========== -->
 
 <section id="download">
   <h2>Download APM</h2>
   <div class="downloads">
-    <div><h3>New user</h3><p>For a PC that doesn’t have APM yet.</p><a class="btn" id="setup">Download installer</a></div>
-    <div><h3>Existing user</h3><p>Version <span id="ver"></span>. Leave the .zip in Downloads, then press <b>Check for update</b> in APM.</p><a class="btn" id="update">Download update</a></div>
+    <div><h3>New user</h3><p>For a PC that doesn’t have APM yet.</p><a class="btn" href="https://drive.google.com/uc?export=download&amp;id=1BwNuonyjbQmhYn1Dh5q2E-68-eY7AwaF">Download installer</a></div>
+    <div><h3>Existing user</h3><p>Version 12.26.V72. Leave the .zip in Downloads, then press <b>Check for update</b> in APM.</p><a class="btn" href="https://drive.google.com/uc?export=download&amp;id=1b6MqcqRjh0PBkXtMsptHmVT_EgviSsLs">Download update</a></div>
   </div>
 </section>
 
@@ -153,11 +175,24 @@ li{margin-bottom:8px}
   <p>Need an older version again? Go to <b>Options → Choose version...</b></p>
 </section>
 
-<section>
-  <h2>Good to know</h2>
+<section id="faq">
+  <h2>Questions and answers</h2>
+  <h4>About APM</h4>
+  <details><summary>Is APM free?</summary><p>Yes, APM is free at the moment. I want to give back to the PC community, especially to my best friends.</p></details>
+  <details><summary>Which Windows versions does it run on?</summary><p>Windows 10 (32-bit or 64-bit) and Windows 11. The optional AI buddy needs 64-bit Windows.</p></details>
+  <details><summary>How much RAM and storage does it need?</summary><p>A PC with around 4 GB of RAM is enough for APM, which uses about 400 MB. It takes up around 50 MB of storage or less. The optional AI buddy needs extra space and memory.</p></details>
+  <details><summary>Does it work on laptops and different brands?</summary><p>Of course.</p></details>
+  <details><summary>Do I need internet to install it?</summary><p>No. The installer works offline. If you are online and there is a newer driver, it updates to the latest one.</p></details>
+  <h4>Privacy and safety</h4>
+  <details><summary>Does APM collect my data?</summary><p>No. It runs locally on your PC. No spying!</p></details>
+  <details><summary>Will my antivirus or Windows flag it?</summary><p>It has never been flagged on any PC I have tested. Windows may still warn you about apps it doesn’t recognize, so only continue if you downloaded APM from this page.</p></details>
   <details><summary>Why does APM ask for administrator rights?</summary><p>It reads hardware sensors, which needs elevated access on Windows.</p></details>
-  <details><summary>Windows warns me about the app. What now?</summary><p>Windows may warn you about apps it doesn’t recognize. Only continue if you downloaded APM from this page.</p></details>
-  <details><summary>Are stress tests safe?</summary><p>They make your PC run hot and draw more power. Watch the temperatures and stop the test if they get too high.</p></details>
+  <details><summary>Are stress tests safe?</summary><p>APM has a built-in stop that ends the test when your hardware reaches its maximum temperature. The limit depends on the hardware; for example, some Intel CPUs can run hotter than some AMD CPUs. Your PC will still get hot and draw more power, so keep an eye on it.</p></details>
+  <h4>Using APM</h4>
+  <details><summary>Do I need to install Ollama for the AI buddy?</summary><p>APM installs it for you. After installing APM, click “Download AI” under the AI chat box. It is optional, so skip it if you don’t want an AI buddy.</p></details>
+  <details><summary>Does game recording work with anti-cheat?</summary><p>I have had no problems with anti-cheat.</p></details>
+  <details><summary>How accurate are the power and cost figures?</summary><p>They are estimates, and in my experience very accurate. They cover the PC only, not your monitor or other devices that APM can’t read.</p></details>
+  <details><summary>How do I uninstall APM?</summary><p>Press the Uninstall button in Options.</p></details>
 </section>
 <section id="contact">
   <h2>Contact me</h2>
@@ -173,21 +208,5 @@ li{margin-bottom:8px}
   <p><b>Credits.</b> Created and coded by Allen Mejia. Compiled with Anthropic’s Claude Sonnet 5.6 Extra and OpenAI’s GPT-6.</p>
   <p><b>Built with.</b> LibreHardwareMonitor 0.9.6 (sensors) and PawnIO (temperature sensor driver), both in the offline setup. Ollama runs the AI, with Qwen 3.5 and Tencent Hunyuan (community package alibayram/hunyuan).</p>
 </footer>
-<script>
-// EDIT THESE THREE LINES. Paste each Google Drive share link between the quotes.
-const VERSION = "12.26.V72";
-const SETUP_LINK = "https://drive.google.com/file/d/1BwNuonyjbQmhYn1Dh5q2E-68-eY7AwaF/view?usp=sharing";
-const UPDATE_LINK = "https://drive.google.com/file/d/1b6MqcqRjh0PBkXtMsptHmVT_EgviSsLs/view?usp=sharing";
-
-document.getElementById("ver").textContent = VERSION;
-document.querySelector(".version").textContent = VERSION;
-for (const [id, link] of [["setup", SETUP_LINK], ["update", UPDATE_LINK]]) {
-  const button = document.getElementById(id);
-  const match = link.match(/\/d\/([\w-]+)|[?&]id=([\w-]+)/);
-  if (match) button.href = "https://drive.google.com/uc?export=download&id=" + (match[1] || match[2]);
-  else if (link) button.href = link;
-  else { button.textContent = "Coming soon"; button.setAttribute("aria-disabled", "true"); }
-}
-</script>
 </body>
 </html>
