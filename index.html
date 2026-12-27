@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APM Utility – Download</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#111318;color:#e4e7ee;font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:48px 20px}
+h1{color:#ff9132;font-size:2.4rem;margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:32px 0}
+section{background:#1b1e26;border-top:3px solid #ff9132;padding:20px;border-radius:8px}
+h2{margin:0 0 8px;font-size:1.2rem}
+a.btn{display:inline-block;background:#ff9132;color:#111;font-weight:600;padding:10px 20px;border-radius:6px;text-decoration:none}
+a.btn[aria-disabled]{background:#3a3f4c;color:#aaa}
+small{color:#9a9eab}
+</style>
+</head>
+<body>
+<main>
+  <h1>APM Utility</h1>
+  <p>Allen’s PC Monitor for Windows: live hardware readings, stress tests, benchmarks, game reports, power cost and a Developer Console.</p>
+  <div class="cards">
+    <section>
+      <h2>New user: Installer</h2>
+      <p>For a PC that doesn’t have APM yet.</p>
+      <a class="btn" id="setup">Download installer</a>
+    </section>
+    <section>
+      <h2>Existing user: Update</h2>
+      <p>Version <b id="ver"></b>. Leave the .zip in Downloads, then press <b>Check for update</b> in APM.</p>
+      <a class="btn" id="update">Download update</a>
+    </section>
+  </div>
+  <p><small>APM asks for administrator rights. Download it only from this page. Windows may warn you about apps it doesn’t recognize.</small></p>
+</main>
+<script>
+// EDIT THESE THREE LINES. Paste each Google Drive share link between the quotes.
+const VERSION = "12.27.V71.3";
+const SETUP_LINK = "";
+const UPDATE_LINK = "";
+
+document.getElementById("ver").textContent = VERSION;
+for (const [id, link] of [["setup", SETUP_LINK], ["update", UPDATE_LINK]]) {
+  const button = document.getElementById(id);
+  const match = link.match(/\/d\/([\w-]+)|[?&]id=([\w-]+)/);
+  if (match) button.href = "https://drive.google.com/uc?export=download&id=" + (match[1] || match[2]);
+  else if (link) button.href = link;
+  else { button.textContent = "Coming soon"; button.setAttribute("aria-disabled", "true"); }
+}
+</script>
+</body>
+</html>
