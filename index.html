@@ -43,6 +43,8 @@ details{border-bottom:1px solid var(--line);padding:14px 0}
 summary{cursor:pointer;font-weight:600}
 details p{margin:10px 0 0;color:var(--mute)}
 footer{margin-top:80px;border-top:1px solid var(--line);padding:32px 0 48px;color:var(--mute);font-size:.95rem}
+ol{padding-left:22px;max-width:44em}
+li{margin-bottom:8px}
 .ok{color:var(--green)}
 </style>
 </head>
@@ -126,6 +128,29 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:32px 0 48px;colo
     <div><h3>New user</h3><p>For a PC that doesn’t have APM yet.</p><a class="btn" id="setup">Download installer</a></div>
     <div><h3>Existing user</h3><p>Version <span id="ver"></span>. Leave the .zip in Downloads, then press <b>Check for update</b> in APM.</p><a class="btn" id="update">Download update</a></div>
   </div>
+</section>
+
+<section id="install">
+  <h2>How to install APM</h2>
+  <ol>
+    <li>Under <a href="#download">Download APM</a>, press <b>Download installer</b>. If Google Drive shows a warning page first, choose <b>Download anyway</b>.</li>
+    <li>If the file is a .zip, right-click it and choose <b>Extract All</b>.</li>
+    <li>Open the installer (<b>APM_Utility_Setup</b>). Click <b>Yes</b> if Windows asks for administrator permission.</li>
+    <li>Let it finish installing, then open APM Utility.</li>
+  </ol>
+</section>
+
+<section id="how-to-update">
+  <h2>How to update APM with the update file</h2>
+  <ol>
+    <li>Press <b>Download update</b> above. Don’t extract the .zip, and keep its name starting with <b>APM_Update</b>.</li>
+    <li>Leave it in your <b>Downloads</b> folder or on your <b>Desktop</b>.</li>
+    <li>Open APM Utility. If it asks to update, click <b>Yes</b>.</li>
+    <li>If it doesn’t ask, go to <b>Options → Check for update</b>. If the file is in another folder, use <b>Options → Install update file...</b></li>
+    <li>APM closes and reopens with the new version. If it doesn’t reopen, open it yourself.</li>
+    <li>Check the version number in <b>Options</b>.</li>
+  </ol>
+  <p>Need an older version again? Go to <b>Options → Choose version...</b></p>
 </section>
 
 <section>
