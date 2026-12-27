@@ -93,7 +93,12 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:32px 0 48px;colo
 <section id="latest">
   <h2>What’s new in version <span class="version"></span></h2>
   <ul>
-    <li>Game detection rebuilt: windowed games are detected too, the panel stays after a recording, and GMM starts when you record</li>
+  <li>Automatic game recording is now on by default, and every change to this setting asks you to confirm</li>
+  <li>Ollama no longer opens its own window when the PC starts; APM runs it quietly in the background</li>
+  <li><b>NEW:</b> record games automatically when they start</li>
+  <li><b>FIX:</b> in Classic, scrolling Options no longer changes settings by accident</li>
+  <li>The Record button is on by default, and turning game detection off or on now asks you to confirm</li>
+  <li>Game detection rebuilt: windowed games are detected too, the panel stays after a recording, and GMM starts when you record</li>
   <li><b>FIX:</b> games outside the usual launcher folders are now detected when they run borderless or full screen</li>
   <li>About the Software now links to the APM website, to the story of how it started</li>
   <li>The creator details are now encrypted</li>
@@ -145,9 +150,9 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:32px 0 48px;colo
 </footer>
 <script>
 // EDIT THESE THREE LINES. Paste each Google Drive share link between the quotes.
-const VERSION = "12.27.V71.6";
+const VERSION = "12.27.V72";
 const SETUP_LINK = "https://drive.google.com/file/d/1BwNuonyjbQmhYn1Dh5q2E-68-eY7AwaF/view?usp=sharing";
-const UPDATE_LINK = "https://drive.google.com/file/d/1nYFTeKL3UXiXniVQqGpNmX2IMnf_VXcZ/view?usp=sharing";
+const UPDATE_LINK = "https://drive.google.com/file/d/1b6MqcqRjh0PBkXtMsptHmVT_EgviSsLs/view?usp=sharing";
 
 document.getElementById("ver").textContent = VERSION;
 document.querySelector(".version").textContent = VERSION;
