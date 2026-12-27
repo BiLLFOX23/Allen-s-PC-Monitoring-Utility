@@ -47,7 +47,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:32px 0 48px;colo
 </style>
 </head>
 <body>
-<nav class="wrap"><b>APM Utility</b><a href="#features">Features</a><a href="#story">My story</a><a href="#download">Download</a><a href="#contact">Contact</a></nav>
+<nav class="wrap"><b>APM Utility</b><a href="#features">Features</a><a href="#latest">What’s new</a><a href="#story">My story</a><a href="#download">Download</a><a href="#contact">Contact</a></nav>
 
 <header class="wrap">
   <h1>Your whole PC, in one window.</h1>
@@ -85,6 +85,32 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:32px 0 48px;colo
   <blockquote><p>No single monitoring tool could do it all. Some can only test, some can only benchmark, some can only record. I wanted everything in one place, so I made it.</p>Allen Mejia, creator of APM Utility</blockquote>
 </section>
 
+<!-- ========== LATEST UPDATE: START ==========
+     When you release a new version:
+     1. Change the list below. One <li>...</li> line = one feature or fix.
+     2. Change VERSION near the bottom of this file (the title here updates by itself).
+-->
+<section id="latest">
+  <h2>What’s new in version <span class="version"></span></h2>
+  <ul>
+    <li><b>New:</b> Developer Console shows live calculations, alert rules, function calls, AI prompts and the code behind them.</li>
+    <li>Dev Console uses much less work and memory. Function tracing is off until you turn it on.</li>
+    <li>Dev Console has a color for each function and a dark terminal screen, and scrolling up no longer jumps back down.</li>
+    <li>In Classic, the Dev Console button now sits under the GMM button.</li>
+    <li>The GMM window and overlay now match your selected theme.</li>
+    <li>Game History can open the interactive graph of each session recorded from this version on.</li>
+    <li>New graph views: all readings overlaid, and FPS vs watts.</li>
+    <li>Game recordings now measure FPS (average, highest, lowest and 1% low) in the report and CSV files.</li>
+    <li>New interactive graph after a recording: FPS, temperatures and load. Wheel to zoom, drag to move, double-click to reset.</li>
+    <li>Game detection follows fast exits and restarts, picking up the next game in about a second.</li>
+    <li>New games are recognized without restarting APM, in fullscreen, borderless or windowed mode.</li>
+    <li>GMM has two faster sample rates: 0.1 and 0.15 seconds.</li>
+    <li>GMM shows one FPS number, including generated frames when frame generation is on.</li>
+    <li><b>Fix:</b> the mouse pointer should no longer flicker while GMM is running.</li>
+  </ul>
+</section>
+<!-- ========== LATEST UPDATE: END ========== -->
+
 <section id="download">
   <h2>Download APM</h2>
   <div class="downloads">
@@ -120,6 +146,7 @@ const SETUP_LINK = "https://drive.google.com/file/d/1BwNuonyjbQmhYn1Dh5q2E-68-eY
 const UPDATE_LINK = "https://drive.google.com/file/d/1eHCk-rM5zG_Vuivzf2a-0vEueS5us0Ek/view?usp=sharing";
 
 document.getElementById("ver").textContent = VERSION;
+document.querySelector(".version").textContent = VERSION;
 for (const [id, link] of [["setup", SETUP_LINK], ["update", UPDATE_LINK]]) {
   const button = document.getElementById(id);
   const match = link.match(/\/d\/([\w-]+)|[?&]id=([\w-]+)/);
