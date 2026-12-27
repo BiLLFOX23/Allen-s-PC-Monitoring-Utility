@@ -7,36 +7,104 @@
 <meta name="description" content="Allen's PC Monitoring Utility (APM): free Windows hardware monitor with stress tests, benchmarks and game reports.">
 <title>Allen's PC Monitoring Utility (APM) – Free Download</title>
 <style>
-:root{color-scheme:dark}
-body{margin:0;background:#111318;color:#e4e7ee;font:16px/1.6 "Segoe UI",system-ui,sans-serif}
-main{max-width:760px;margin:auto;padding:48px 20px}
-h1{color:#ff9132;font-size:2.4rem;margin:0}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:32px 0}
-section{background:#1b1e26;border-top:3px solid #ff9132;padding:20px;border-radius:8px}
-h2{margin:0 0 8px;font-size:1.2rem}
-a.btn{display:inline-block;background:#ff9132;color:#111;font-weight:600;padding:10px 20px;border-radius:6px;text-decoration:none}
-a.btn[aria-disabled]{background:#3a3f4c;color:#aaa}
-small{color:#9a9eab}
+:root{color-scheme:dark;--bg:#12141b;--panel:#1c1f29;--line:#303442;--text:#e8eaf0;--mute:#a4a9b8;--orange:#ff9132;--green:#22d36b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+a{color:var(--orange)}
+a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding-top:18px;padding-bottom:18px}
+nav b{margin-right:auto;color:var(--orange);font-size:1.3rem}
+nav a{color:var(--text);text-decoration:none}
+header{padding-top:40px;text-align:center}
+h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.1;margin:0 auto 16px;max-width:15em}
+h2{font-size:clamp(1.6rem,3.5vw,2.2rem);line-height:1.2;margin:0 0 20px}
+h3{margin:0 0 4px;color:var(--orange);font-size:1.1rem}
+p{margin:0 0 16px}
+.lead{color:var(--mute);max-width:36em;margin:0 auto 24px}
+.btn{display:inline-block;background:var(--orange);color:#14110d;font-weight:700;padding:12px 24px;border-radius:4px;text-decoration:none;margin:4px}
+.btn.alt{background:none;color:var(--text);border:1px solid var(--line)}
+img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+header img{margin:36px auto 0;border-top:4px solid var(--orange)}
+main>section{padding-top:80px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 40px}
+.features div{border-top:1px solid var(--line);padding:18px 0}
+.features p{margin:0;color:var(--mute)}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;align-items:start}
+figure{margin:0}
+figcaption{margin-top:10px;color:var(--mute)}
+figcaption b{color:var(--text)}
+blockquote{margin:0;border-left:4px solid var(--orange);padding-left:24px;font-size:1.3rem;max-width:34em}
+.downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.downloads div{background:var(--panel);padding:24px;border-radius:6px}
+.downloads .btn{margin:0}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0 0;color:var(--mute)}
+footer{margin-top:80px;border-top:1px solid var(--line);padding:32px 0 48px;color:var(--mute);font-size:.95rem}
+.ok{color:var(--green)}
 </style>
 </head>
 <body>
-<main>
-  <h1>APM Utility</h1>
-  <p>Allen’s PC Monitor for Windows: live hardware readings, stress tests, benchmarks, game reports, power cost and a Developer Console.</p>
-  <div class="cards">
-    <section>
-      <h2>New user: Installer</h2>
-      <p>For a PC that doesn’t have APM yet.</p>
-      <a class="btn" id="setup">Download installer</a>
-    </section>
-    <section>
-      <h2>Existing user: Update</h2>
-      <p>Version <b id="ver"></b>. Leave the .zip in Downloads, then press <b>Check for update</b> in APM.</p>
-      <a class="btn" id="update">Download update</a>
-    </section>
+<nav class="wrap"><b>APM Utility</b><a href="#features">Features</a><a href="#story">My story</a><a href="#download">Download</a></nav>
+
+<header class="wrap">
+  <h1>Your whole PC, in one window.</h1>
+  <p class="lead">Allen's PC Monitoring Utility (APM) is a free Windows app that watches your hardware, tests it, benchmarks it and records it.</p>
+  <a class="btn" href="#download">Get APM</a><a class="btn alt" href="#story">See how it started</a>
+  <img src="apm-latest.png" width="1730" height="939" alt="APM Utility dashboard showing power draw, CPU, GPU, RAM, motherboard and storage readings">
+</header>
+
+<main class="wrap">
+<section id="features">
+  <h2>What’s inside</h2>
+  <div class="features">
+    <div><h3>Live monitoring</h3><p>CPU, GPU, RAM, motherboard and storage readings, with temperature and usage graphs.</p></div>
+    <div><h3>Stress tests</h3><p>Push your CPU, GPU or RAM and watch how they cope.</p></div>
+    <div><h3>Benchmarks</h3><p>Measure your hardware and your internet speed.</p></div>
+    <div><h3>Power and cost</h3><p>Estimated power draw at the wall and what it costs in pesos.</p></div>
+    <div><h3>Recording and game reports</h3><p>Record a session, mark moments with notes and look back at your game history.</p></div>
+    <div><h3>Health reports</h3><p>Alerts for problems, plain <b class="ok">GOOD</b> labels and a PC settings checkup.</p></div>
+    <div><h3>AI buddy</h3><p>A chat assistant that runs on your own PC through Ollama.</p></div>
+    <div><h3>Your style</h3><p>Classic, Modern and Retro looks, plus EZ Mode.</p></div>
+    <div><h3>And more</h3><p>App usage, PC specs, fans and battery, search and a Developer Console.</p></div>
   </div>
-  <p><small>APM asks for administrator rights. Download it only from this page. Windows may warn you about apps it doesn’t recognize.</small></p>
+</section>
+
+<section id="story">
+  <h2>From a text window to a full app</h2>
+  <div class="compare">
+    <figure><img src="apm-first.png" width="909" height="524" loading="lazy" alt="First version of APM, a text-only console window"><figcaption><b>First version.</b> A console window listing sensor readings.</figcaption></figure>
+    <figure><img src="apm-latest.png" width="1730" height="939" loading="lazy" alt="Latest version of APM with a graphical dashboard"><figcaption><b>Today.</b> A full dashboard with tests, recording, costs and an AI buddy.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Why I made it</h2>
+  <blockquote><p>No single monitoring tool could do it all. Some can only test, some can only benchmark, some can only record. I wanted everything in one place, so I made it.</p>Allen Mejia, creator of APM Utility</blockquote>
+</section>
+
+<section id="download">
+  <h2>Download APM</h2>
+  <div class="downloads">
+    <div><h3>New user</h3><p>For a PC that doesn’t have APM yet.</p><a class="btn" id="setup">Download installer</a></div>
+    <div><h3>Existing user</h3><p>Version <span id="ver"></span>. Leave the .zip in Downloads, then press <b>Check for update</b> in APM.</p><a class="btn" id="update">Download update</a></div>
+  </div>
+</section>
+
+<section>
+  <h2>Good to know</h2>
+  <details><summary>Why does APM ask for administrator rights?</summary><p>It reads hardware sensors, which needs elevated access on Windows.</p></details>
+  <details><summary>Windows warns me about the app. What now?</summary><p>Windows may warn you about apps it doesn’t recognize. Only continue if you downloaded APM from this page.</p></details>
+  <details><summary>Are stress tests safe?</summary><p>They make your PC run hot and draw more power. Watch the temperatures and stop the test if they get too high.</p></details>
+</section>
 </main>
+
+<footer class="wrap">
+  <p><b>Credits.</b> Created and coded by Allen Mejia. Compiled with Anthropic’s Claude Sonnet 5.6 Extra and OpenAI’s GPT-6.</p>
+  <p><b>Built with.</b> LibreHardwareMonitor 0.9.6 (sensors) and PawnIO (temperature sensor driver), both in the offline setup. Ollama runs the AI, with Qwen 3.5 and Tencent Hunyuan (community package alibayram/hunyuan).</p>
+</footer>
 <script>
 // EDIT THESE THREE LINES. Paste each Google Drive share link between the quotes.
 const VERSION = "12.27.V71.3";
