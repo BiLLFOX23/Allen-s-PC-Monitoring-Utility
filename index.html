@@ -68,13 +68,20 @@
 </section>
 
 <!-- ========== LATEST UPDATE: START ==========
-     When you release a new version:
-     1. Change the lists below. One <li>...</li> line = one feature or fix.
-     2. Change the version number here and in the "Existing user" box under Download.
-     3. In that same Download section, paste the new file ID into each link.
+     Nothing to change here for a new version. When you publish a release on GitHub, script.js fills in
+     the version (class="version") and the list (id="notes") by itself, and points the download buttons to the new files.
+     The text below is only shown when GitHub cannot be reached.
 -->
 <section id="latest">
-  <h2>What’s new in version 12.26.V74.3</h2>
+  <h2>What’s new in version <span class="version">12.26.V78</span></h2>
+  <ul id="notes">
+    <li>Faster: in Modern and Retro a page now appears first and fills in right after, and the window is less busy in the background</li>
+    <li>PC Specs, driver ages and Crash Detective no longer freeze the window while they read your PC</li>
+    <li>New: APM looks for a new version on GitHub once a day and asks before it downloads anything. You can turn this off in Options</li>
+    <li>The Update Wizard shows where an update comes from and checks the download before installing it</li>
+    <li>Classic: the GMM button is now orange</li>
+  </ul>
+  <details><summary>Earlier: version 12.26.V74.3</summary>
   <h4>New</h4>
   <ul>
     <li>Record games automatically when they start</li>
@@ -96,7 +103,7 @@
     <li>Games outside the usual launcher folders are now detected when they run borderless or full screen</li>
     <li>The mouse pointer should no longer flicker while GMM is running</li>
   </ul>
-  <details><summary>See more changes</summary>
+  
   <ul>
     <li>Game detection now follows fast exits and restarts, so the next game is picked up in about a second</li>
     <li>New games are recognized without restarting APM, in full screen, borderless or windowed mode</li>
@@ -117,15 +124,15 @@
 <section id="download">
   <h2>Download APM</h2>
   <div class="downloads">
-    <div><h3>New user</h3><p>For a PC that doesn’t have APM yet.</p><a class="btn" id="setup" href="https://drive.google.com/uc?export=download&amp;id=1BwNuonyjbQmhYn1Dh5q2E-68-eY7AwaF">Download installer</a><p class="facts" id="setup-count" hidden></p></div>
-    <div><h3>Existing user</h3><p>Version 12.26.V74.3. Leave the .zip in Downloads, then press <b>Check for update</b> in APM.</p><a class="btn" id="update" href="https://drive.google.com/file/d/1xPv3sOHQTxQSTz13hik9NWujRz1yiOmL/view?usp=sharing">Download update</a><p class="facts" id="update-count" hidden></p></div>
+    <div><h3>New user</h3><p>For a PC that doesn’t have APM yet.</p><a class="btn" id="setup" href="https://github.com/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases/latest">Download installer</a><p class="facts" id="setup-count" hidden></p></div>
+    <div><h3>Existing user</h3><p>Version <span class="version">12.26.V78</span>. From V78 on, APM updates itself: open <b>Options → Check for update</b>. The file below is only for older versions.</p><a class="btn" id="update" href="https://github.com/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases/latest">Download update</a><p class="facts" id="update-count" hidden></p></div>
   </div>
 </section>
 
 <section id="install">
   <h2>How to install APM</h2>
   <ol>
-    <li>Under <a href="#download">Download APM</a>, press <b>Download installer</b>. If Google Drive shows a warning page first, choose <b>Download anyway</b>.</li>
+    <li>Under <a href="#download">Download APM</a>, press <b>Download installer</b>.</li>
     <li>If the file is a .zip, right-click it and choose <b>Extract All</b>.</li>
     <li>Open the installer (<b>APM_Utility_Setup</b>). Click <b>Yes</b> if Windows asks for administrator permission.</li>
     <li>Let it finish installing, then open APM Utility.</li>
@@ -133,7 +140,11 @@
 </section>
 
 <section id="how-to-update">
-  <h2>How to update APM with the update file</h2>
+  <h2>How to update APM</h2>
+  <h4>You have V78 or newer</h4>
+  <p>APM looks for a new version once a day and shows you what is new. Press <b>Update</b> and it does the rest. To look right away, go to <b>Options → Check for update</b>.</p>
+  <h4>You have an older version</h4>
+  <p>Update with the file one last time. After that, APM updates itself.</p>
   <ol>
     <li>Press <b>Download update</b> above. Don’t extract the .zip, and keep its name starting with <b>APM_Update</b>.</li>
     <li>Leave it in your <b>Downloads</b> folder or on your <b>Desktop</b>.</li>
@@ -154,7 +165,7 @@
   <details><summary>Does it work on laptops and different brands?</summary><p>Of course.</p></details>
   <details><summary>Do I need internet to install it?</summary><p>No. The installer works offline. If you are online and there is a newer driver, it updates to the latest one.</p></details>
   <h4>Privacy and safety</h4>
-  <details><summary>Does APM collect my data?</summary><p>No. It runs locally on your PC. No spying!</p></details>
+  <details><summary>Does APM collect my data?</summary><p>No. It runs locally on your PC. No spying! Once a day it asks GitHub whether there is a new version, without sending anything about you or your PC’s readings. You can turn that off in Options.</p></details>
   <details><summary>Will my antivirus or Windows flag it?</summary><p>It has never been flagged on any PC I have tested. Windows may still warn you about apps it doesn’t recognize, so only continue if you downloaded APM from this page.</p></details>
   <details><summary>Why does APM ask for administrator rights?</summary><p>It reads hardware sensors, which needs elevated access on Windows.</p></details>
   <details><summary>Are stress tests safe?</summary><p>APM has a built-in stop that ends the test when your hardware reaches its maximum temperature. The limit depends on the hardware; for example, some Intel CPUs can run hotter than some AMD CPUs. Your PC will still get hot and draw more power, so keep an eye on it.</p></details>
