@@ -73,13 +73,13 @@
      The text below is only shown when GitHub cannot be reached.
 -->
 <section id="latest">
-  <h2>What’s new in version <span class="version">12.26.V78</span></h2>
+  <h2>What’s new in version <span class="version">12.26.V79</span></h2>
   <ul id="notes">
-    <li>Faster: in Modern and Retro a page now appears first and fills in right after, and the window is less busy in the background</li>
-    <li>PC Specs, driver ages and Crash Detective no longer freeze the window while they read your PC</li>
-    <li>New: APM looks for a new version on GitHub once a day and asks before it downloads anything. You can turn this off in Options</li>
-    <li>The Update Wizard shows where an update comes from and checks the download before installing it</li>
-    <li>Classic: the GMM button is now orange</li>
+    <li>New: choose your electricity currency (PHP, USD, EUR, GBP, JPY, KRW, SGD, AUD, CAD, INR, MYR, IDR, THB, TWD, VND, CNY) in Options</li>
+    <li>Renamed GMM (Game Mode Monitoring) to GMO (Game Mode Overlay)</li>
+    <li>Check all updates now also checks Intel PresentMon, RivaTuner (RTSS), and OpenCL/OpenGL driver versions</li>
+    <li>Removed the redundant "Check for update" button (use "Check all updates" instead)</li>
+    <li>Updated About the Software and the website with Project Manager William Esguerra, Lead QA Jheruwil Demetrio, and full technology acknowledgements</li>
   </ul>
   <details><summary>Earlier: version 12.26.V74.3</summary>
   <h4>New</h4>
@@ -125,7 +125,7 @@
   <h2>Download APM</h2>
   <div class="downloads">
     <div><h3>New user</h3><p>For a PC that doesn’t have APM yet.</p><a class="btn" id="setup" href="https://github.com/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases/latest">Download installer</a><p class="facts" id="setup-count" hidden></p></div>
-    <div><h3>Existing user</h3><p>Version <span class="version">12.26.V78</span>. From V78 on, APM updates itself: open <b>Options → Check for update</b>. The file below is only for older versions.</p><a class="btn" id="update" href="https://github.com/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases/latest">Download update</a><p class="facts" id="update-count" hidden></p></div>
+    <div><h3>Existing user</h3><p>Version <span class="version">12.26.V79</span>. From V78 on, APM updates itself: open <b>Options → Check all updates</b>. The file below is only for older versions.</p><a class="btn" id="update" href="https://github.com/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases/latest">Download update</a><p class="facts" id="update-count" hidden></p></div>
   </div>
 </section>
 
@@ -142,14 +142,14 @@
 <section id="how-to-update">
   <h2>How to update APM</h2>
   <h4>You have V78 or newer</h4>
-  <p>APM looks for a new version once a day and shows you what is new. Press <b>Update</b> and it does the rest. To look right away, go to <b>Options → Check for update</b>.</p>
+  <p>APM looks for a new version once a day and shows you what is new. Press <b>Update</b> and it does the rest. To look right away, go to <b>Options → Check all updates</b>.</p>
   <h4>You have an older version</h4>
   <p>Update with the file one last time. After that, APM updates itself.</p>
   <ol>
     <li>Press <b>Download update</b> above. Don’t extract the .zip, and keep its name starting with <b>APM_Update</b>.</li>
     <li>Leave it in your <b>Downloads</b> folder or on your <b>Desktop</b>.</li>
     <li>Open APM Utility. If it asks to update, click <b>Yes</b>.</li>
-    <li>If it doesn’t ask, go to <b>Options → Check for update</b>. If the file is in another folder, use <b>Options → Install update file...</b></li>
+    <li>If it doesn’t ask, go to <b>Options → Check all updates</b>. If the file is in another folder, use <b>Options → Install update file...</b></li>
     <li>APM closes and reopens with the new version. If it doesn’t reopen, open it yourself.</li>
     <li>Check the version number in <b>Options</b>.</li>
   </ol>
@@ -192,8 +192,8 @@
 </main>
 
 <footer class="wrap">
-  <p><b>Credits.</b> Created and coded by Allen Mejia. Compiled with Anthropic’s Claude Sonnet 5.6 Extra and OpenAI’s GPT-6.</p>
-  <p><b>Built with.</b> LibreHardwareMonitor 0.9.6 (sensors) and PawnIO (temperature sensor driver), both in the offline setup. Ollama runs the AI, with Qwen 3.5 and Tencent Hunyuan (community package alibayram/hunyuan).</p>
+  <p><b>Credits.</b> Created and owned by Allen Mejia. Project Manager: William Esguerra. Lead QA: Jheruwil Demetrio. Compiled with Anthropic’s Claude Sonnet 5.6 Extra, Claude Opus, and OpenAI’s GPT-6.</p>
+  <p><b>Built with.</b> Windows PowerShell 5.1 (.NET Framework), LibreHardwareMonitor 0.9.6 (sensors) and PawnIO (temperature sensor driver), both in the offline setup; Intel PresentMon (FPS and frame-time tracking); RivaTuner Statistics Server (RTSS) for optional exclusive-fullscreen overlays; OpenCL and OpenGL (GPU stress tests and benchmarks). Ollama runs the AI, with Qwen 3.5 and Tencent Hunyuan (community package alibayram/hunyuan).</p>
 </footer>
 <script src="script.js"></script>
 </body>
