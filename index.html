@@ -73,13 +73,12 @@
      The text below is only shown when GitHub cannot be reached.
 -->
 <section id="latest">
-  <h2>What’s new in version <span class="version">12.26.V79.1</span></h2>
+  <h2>What’s new in version <span class="version">12.26.V79.2</span></h2>
   <ul id="notes">
-    <li>Fixed RivaTuner (RTSS) version detection in Check all updates (now reads the true installed version from Windows Uninstall registry instead of the stale RTSS.exe file version)</li>
-    <li>Handled winget exit code -1978335189 cleanly when no applicable RTSS update is found</li>
-    <li>PresentMon version check now inspects the binary string before any saved version file so manual replacements are detected properly</li>
-    <li>Added Open download page buttons in both the Update Wizard and "What was updated" whenever an update fails</li>
-    <li>Added version-specific Dismiss and Restore buttons for updates (saved across restarts; newer versions are offered again automatically)</li>
+    <li>Fixed a crash when closing/minimizing with "Minimize to system tray" enabled (guarded WPF resize handlers so APM no longer crashes and prompts "Run as administrator" on reopen)</li>
+    <li>Fixed Game Recording Auto-Stop firing prematurely on Alt+Tab, minimizing, or window/display-mode switches while the game is still running</li>
+    <li>New option: choose between "Auto Detect to Stop Game Recording" and "Manually Stop the Game Recording" under Options</li>
+    <li>Split APM.ps1 into modular feature files under app\ without changing behavior</li>
   </ul>
   <details><summary>Earlier: version 12.26.V74.3</summary>
   <h4>New</h4>
@@ -125,7 +124,7 @@
   <h2>Download APM</h2>
   <div class="downloads">
     <div><h3>New user</h3><p>For a PC that doesn’t have APM yet.</p><a class="btn" id="setup" href="https://github.com/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases/latest">Download installer</a><p class="facts" id="setup-count" hidden></p></div>
-    <div><h3>Existing user</h3><p>Version <span class="version">12.26.V79.1</span>. From V78 on, APM updates itself: open <b>Options → Check all updates</b>. The file below is only for older versions.</p><a class="btn" id="update" href="https://github.com/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases/latest">Download update</a><p class="facts" id="update-count" hidden></p></div>
+    <div><h3>Existing user</h3><p>Version <span class="version">12.26.V79.2</span>. From V78 on, APM updates itself: open <b>Options → Check all updates</b>. The file below is only for older versions.</p><a class="btn" id="update" href="https://github.com/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases/latest">Download update</a><p class="facts" id="update-count" hidden></p></div>
   </div>
 </section>
 
