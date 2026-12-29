@@ -73,15 +73,12 @@
      The text below is only shown when GitHub cannot be reached.
 -->
 <section id="latest">
-  <h2>What’s new in version <span class="version">12.26.V79.3</span></h2>
+  <h2>What’s new in version <span class="version">12.26.V79.4</span></h2>
   <ul id="notes">
-    <li>Fixed Intel PresentMon reverting from 2.6.1 back to 2.4.1 after APM updates (updater now never downgrades a newer installed PresentMon)</li>
-    <li>Auto Detect to Stop Game Recording now opens the same Game Report and Interactive Graph as manual stop</li>
-    <li>Overhauled Developer Console with 1 Hz live telemetry (thermal headroom, power math, RAM/GC, UI perf, FPS), tag filter chips, and plain-English explanations when clicking any timestamp</li>
-    <li>Upgraded GPU &amp; Triple T benchmarks to a FurMark-style Furry Donut 3D/OpenCL simulation and added 1440p and 4K Triple T presets (1080p / 1440p / 4K / 8K)</li>
-    <li>Added a pure-CPU live Huge Math simulation window (per-core bars, live pi &amp; prime discovery) with 0% GPU interference</li>
-    <li>Calibrated CPU &amp; GPU benchmark scores to PassMark scales with an expanded offline reference chart and Compare with AI / Online</li>
-    <li>Fixed Benchmark window UX (Storage &amp; Triple T), moved Internet Speed tiles inside the Internet Speed card, and made every Past Report clickable</li>
+    <li>Calibrated GPU Benchmark to the PassMark G3D Mark scale using a 1080p 2x2 SSAA FurMark Furry Donut pass (fixes inflated 300k+ GPU scores across entry-level to flagship GPUs)</li>
+    <li>Fixed Compare with AI / Online chat error (ChatRequest.messages) and added live online PassMark score lookup so AI Chat compares your CPU/GPU against live online averages and nearby rivals</li>
+    <li>Bundled Intel PresentMon 2.6.1 directly in APM and protected PresentMon across the Update Wizard, fallback updater, Version Switcher, and Setup installer so newer versions never revert</li>
+    <li>Fixed AMD Radeon OpenCL device naming in GPU benchmarks (shows real GPU board name instead of internal gfx ISA code)</li>
   </ul>
   <details><summary>Earlier: version 12.26.V74.3</summary>
   <h4>New</h4>
@@ -127,7 +124,7 @@
   <h2>Download APM</h2>
   <div class="downloads">
     <div><h3>New user</h3><p>For a PC that doesn’t have APM yet.</p><a class="btn" id="setup" href="https://github.com/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases/latest">Download installer</a><p class="facts" id="setup-count" hidden></p></div>
-    <div><h3>Existing user</h3><p>Version <span class="version">12.26.V79.3</span>. From V78 on, APM updates itself: open <b>Options → Check all updates</b>. The file below is only for older versions.</p><a class="btn" id="update" href="https://github.com/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases/latest">Download update</a><p class="facts" id="update-count" hidden></p></div>
+    <div><h3>Existing user</h3><p>Version <span class="version">12.26.V79.4</span>. From V78 on, APM updates itself: open <b>Options → Check all updates</b>. The file below is only for older versions.</p><a class="btn" id="update" href="https://github.com/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases/latest">Download update</a><p class="facts" id="update-count" hidden></p></div>
   </div>
 </section>
 
