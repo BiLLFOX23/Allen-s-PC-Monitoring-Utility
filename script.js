@@ -1,3 +1,20 @@
+// Fallback to published GitHub Pages image assets if index.html is previewed locally without the PNGs
+const ASSET_BASE = "https://billfox23.github.io/Allen-s-PC-Monitoring-Utility/";
+document.querySelectorAll("img").forEach(img => {
+  img.addEventListener("error", function onErr() {
+    this.removeEventListener("error", onErr);
+    const raw = this.getAttribute("src") || "";
+    const file = raw.split("/").pop();
+    if (file && !raw.startsWith("http")) this.src = ASSET_BASE + file;
+  });
+  // Handle images that already errored before script ran
+  if (img.complete && img.naturalWidth === 0) {
+    const raw = img.getAttribute("src") || "";
+    const file = raw.split("/").pop();
+    if (file && !raw.startsWith("http")) img.src = ASSET_BASE + file;
+  }
+});
+
 // Light / dark theme toggle (remembered in localStorage)
 const root = document.documentElement;
 const themeToggle = document.getElementById("theme-toggle");
@@ -26,38 +43,52 @@ if (menuToggle && navMenu) {
   });
 }
 
-// Highlight active section link while scrolling
+// Highlight active section in header nav while scrolling
 const navLinks = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
 const sectionMap = navLinks
   .map(link => ({ link, section: document.querySelector(link.getAttribute("href")) }))
   .filter(item => item.section);
 
-if ("IntersectionObserver" in window && sectionMap.length) {
-  const observer = new IntersectionObserver(entries => {
-    const visible = entries
-      .filter(e => e.isIntersecting)
-      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (!visible) return;
-    navLinks.forEach(a => a.classList.remove("active"));
-    const match = sectionMap.find(item => item.section === visible.target);
-    if (match) match.link.classList.add("active");
-  }, { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.3, 0.6] });
-
-  sectionMap.forEach(item => observer.observe(item.section));
-}
+const updateActiveNav = () => {
+  if (!sectionMap.length) return;
+  const probe = window.scrollY + 160;
+  let current = null;
+  for (const item of sectionMap) {
+    if (item.section.offsetTop <= probe) current = item;
+  }
+  navLinks.forEach(a => a.classList.toggle("active", Boolean(current && a === current.link)));
+};
+window.addEventListener("scroll", updateActiveNav, { passive: true });
+window.addEventListener("resize", updateActiveNav, { passive: true });
+updateActiveNav();
 
 // Theme preview tabs (accessible tablist with ArrowLeft / ArrowRight)
-const themeTabs = Array.from(document.querySelectorAll(".theme-tabs [role='tab']"));
+const themeTabs = Array.from(document.querySelectorAll("#themes [role='tab']"));
 const themeImg = document.getElementById("theme-img");
 const themeTitle = document.getElementById("theme-title");
 const themeDesc = document.getElementById("theme-desc");
 const themeZoom = document.getElementById("theme-zoom");
 const themePanel = document.getElementById("theme-panel");
 
+const resolveAssetSrc = file => {
+  if (!themeImg || !file) return file;
+  return themeImg.currentSrc && themeImg.currentSrc.startsWith(ASSET_BASE)
+    ? ASSET_BASE + file
+    : file;
+};
+
 const selectThemeTab = tab => {
   themeTabs.forEach(t => t.setAttribute("aria-selected", String(t === tab)));
   const { src, alt, title, desc } = tab.dataset;
-  if (themeImg) { themeImg.src = src; themeImg.alt = alt; }
+  const nextSrc = resolveAssetSrc(src);
+  if (themeImg) {
+    themeImg.addEventListener("error", function onTabErr() {
+      this.removeEventListener("error", onTabErr);
+      if (src && !this.src.startsWith(ASSET_BASE)) this.src = ASSET_BASE + src;
+    });
+    themeImg.src = nextSrc;
+    themeImg.alt = alt;
+  }
   if (themeTitle) themeTitle.textContent = title;
   if (themeDesc) themeDesc.textContent = desc;
   if (themeZoom) {
@@ -79,8 +110,8 @@ themeTabs.forEach((tab, idx) => {
   });
 });
 
-// Help tabs (Install / Update) with hash anchor support
-const helpTabs = Array.from(document.querySelectorAll(".help-tabs [role='tab']"));
+// Help tabs (Install / Update) with hash anchor support (#install and #how-to-update)
+const helpTabs = Array.from(document.querySelectorAll("#help [role='tab']"));
 const selectHelpTab = (tab, moveFocus = false) => {
   helpTabs.forEach(t => {
     const active = t === tab;
@@ -103,11 +134,10 @@ helpTabs.forEach((tab, idx) => {
 });
 
 const syncHelpHash = () => {
-  const hash = location.hash;
-  if (hash === "#how-to-update") {
+  if (location.hash === "#how-to-update") {
     const t = document.getElementById("tab-update");
     if (t) selectHelpTab(t);
-  } else if (hash === "#install") {
+  } else if (location.hash === "#install") {
     const t = document.getElementById("tab-install");
     if (t) selectHelpTab(t);
   }
@@ -125,7 +155,14 @@ let lastTrigger = null;
 const openLightbox = (src, caption, trigger) => {
   if (!lightbox || !lightboxImg) return;
   lastTrigger = trigger || null;
-  lightboxImg.src = src;
+  const innerImg = trigger ? trigger.querySelector("img") : null;
+  const resolved = (innerImg && innerImg.currentSrc) ? innerImg.currentSrc : src;
+  lightboxImg.onerror = () => {
+    lightboxImg.onerror = null;
+    const file = (src || "").split("/").pop();
+    if (file) lightboxImg.src = ASSET_BASE + file;
+  };
+  lightboxImg.src = resolved;
   lightboxImg.alt = caption || "Screenshot preview";
   if (lightboxCaption) lightboxCaption.textContent = caption || "";
   lightbox.hidden = false;
@@ -154,9 +191,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape" && lightbox && !lightbox.hidden) closeLightbox();
 });
 
-// Newest version, its list of changes, and the download counter from GitHub Releases.
-// Installer: a file with "Setup" in its name. Update: a file whose name starts with "APM_Update".
-// Until such a file exists, the buttons keep their links in index.html and no count is shown.
+// Newest version, its list of changes, and download counts from GitHub Releases.
 fetch("https://api.github.com/repos/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases?per_page=100")
   .then(reply => reply.ok ? reply.json() : Promise.reject(reply.status))
   .then(releases => {
@@ -170,7 +205,7 @@ fetch("https://api.github.com/repos/BiLLFOX23/Allen-s-PC-Monitoring-Utility/rele
       if (lines.length && notesEl) {
         notesEl.replaceChildren(...lines.map(line => {
           const item = document.createElement("li");
-          item.textContent = line.replace(/^\s*[-*] /, ""); // plain text, never HTML
+          item.textContent = line.replace(/^\s*[-*] /, "");
           return item;
         }));
       }
@@ -181,7 +216,7 @@ fetch("https://api.github.com/repos/BiLLFOX23/Allen-s-PC-Monitoring-Utility/rele
       if (!matches.length) continue;
       const total = matches.reduce((sum, f) => sum + f.download_count, 0);
       const btn = document.getElementById(id);
-      if (btn) btn.href = matches[0].browser_download_url; // newest release
+      if (btn) btn.href = matches[0].browser_download_url;
       const label = document.getElementById(id + "-count");
       if (label) {
         label.textContent = total.toLocaleString("en") + (total === 1 ? " download" : " downloads");
@@ -189,4 +224,4 @@ fetch("https://api.github.com/repos/BiLLFOX23/Allen-s-PC-Monitoring-Utility/rele
       }
     }
   })
-  .catch(() => {}); // if GitHub can't be reached, the buttons still work
+  .catch(() => {});

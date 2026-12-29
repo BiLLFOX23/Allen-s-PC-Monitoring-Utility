@@ -29,13 +29,14 @@
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header" id="top">
-  <div class="wrap nav-bar">
+  <div class="wrap header-inner">
     <a class="brand" href="#top" aria-label="APM Utility home">
-      <img src="apm-logo.png" width="36" height="36" alt="">
-      <span>APM Utility</span>
+      <img src="apm-logo.png" width="34" height="34" alt="">
+      <span class="brand-name">APM Utility</span>
+      <span class="brand-ver version">12.26.V79.7</span>
     </a>
 
-    <nav class="nav-links" id="nav-menu" aria-label="Primary">
+    <nav class="nav-links" id="nav-menu" aria-label="Primary navigation">
       <a href="#features">Features</a>
       <a href="#themes">Themes</a>
       <a href="#download">Download</a>
@@ -43,21 +44,22 @@
       <a href="#contact">Contact</a>
     </nav>
 
-    <div class="nav-actions">
-      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch color theme" title="Switch light or dark mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch color theme" title="Toggle light / dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4"></circle>
           <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
         </svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
       </button>
+      <a class="btn btn-sm header-cta" href="#download">Download</a>
       <button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
-        <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <svg class="icon-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M4 6h16M4 12h16M4 18h16"></path>
         </svg>
-        <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <svg class="icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M18 6 6 18M6 6l12 12"></path>
         </svg>
       </button>
@@ -66,357 +68,501 @@
 </header>
 
 <main id="main">
-  <!-- Hero -->
-  <section class="hero wrap">
-    <div class="hero-grid">
+  <!-- 1. HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Allen's PC Monitoring Utility · <span class="version">12.26.V79.7</span></p>
+        <div class="kicker-pill">
+          <span class="dot" aria-hidden="true"></span>
+          Free Windows Utility · Works Offline
+        </div>
         <h1>Your whole PC, in one window.</h1>
-        <p class="lead">A free Windows app that monitors your hardware, runs stress tests and benchmarks, records games with FPS, and tracks power cost — all offline.</p>
-        <div class="cta-row">
-          <a class="btn" href="#download">Download free</a>
+        <p class="hero-lead">Allen's PC Monitoring Utility (APM) watches your sensors, runs stress tests and benchmarks, records games with FPS, and tracks power cost in one lightweight app.</p>
+        <div class="cta-group">
+          <a class="btn" href="#download">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download free
+          </a>
           <a class="btn alt" href="#features">View features</a>
         </div>
-        <p class="req">Windows 10 and 11 · About 50 MB of storage or less · Works offline</p>
+        <ul class="hero-specs" aria-label="System requirements">
+          <li>Windows 10 &amp; 11</li>
+          <li>About 50 MB or less</li>
+          <li>Works offline</li>
+        </ul>
       </div>
-      <div class="hero-media">
-        <button type="button" class="shot-btn" data-zoom="apm-latest.png" data-caption="APM Utility dashboard showing power draw, CPU, GPU, RAM, motherboard and storage readings" aria-label="Enlarge dashboard screenshot">
-          <img src="apm-latest.png" width="1730" height="939" alt="APM Utility dashboard showing power draw, CPU, GPU, RAM, motherboard and storage readings">
-          <span class="zoom-hint" aria-hidden="true">Click to enlarge</span>
-        </button>
-      </div>
-    </div>
-  </section>
 
-  <!-- Highlights -->
-  <section class="section wrap" id="features">
-    <div class="section-head">
-      <h2>Everything you need in one place</h2>
-      <p>Built so you don't have to juggle separate apps to monitor, test, benchmark, and record your PC.</p>
-    </div>
-
-    <div class="highlights">
-      <article class="highlight-row">
-        <div class="highlight-text">
-          <span class="tag">Electricity cost</span>
-          <h3>Know what your PC costs to run</h3>
-          <p>See estimated power draw at the wall, daily and monthly use, and what it costs in 16 supported currencies. Estimates cover the PC only, not your monitor or other external devices.</p>
-        </div>
-        <div class="highlight-media">
-          <button type="button" class="shot-btn" data-zoom="theme-ios-glass.png" data-caption="APM Utility dashboard in iOS Glass showing live power draw and cost estimates" aria-label="Enlarge electricity and power screenshot">
-            <img src="theme-ios-glass.png" width="1919" height="1007" loading="lazy" alt="APM dashboard in the iOS Glass theme">
+      <div class="hero-visual">
+        <div class="window-frame hero-frame">
+          <div class="window-bar" aria-hidden="true">
+            <span class="win-dots"><i></i><i></i><i></i></span>
+            <span class="win-title">APM Utility — Live Dashboard</span>
+          </div>
+          <button type="button" class="zoom-trigger" data-zoom="apm-latest.png" data-caption="APM Utility dashboard showing power draw, CPU, GPU, RAM, motherboard and storage readings" aria-label="Enlarge APM Utility dashboard screenshot">
+            <img src="apm-latest.png" width="1730" height="939" alt="APM Utility dashboard showing power draw, CPU, GPU, RAM, motherboard and storage readings">
+            <span class="zoom-badge" aria-hidden="true">Click to enlarge</span>
           </button>
         </div>
-      </article>
-
-      <article class="highlight-row reverse">
-        <div class="highlight-text">
-          <span class="tag">Game reports</span>
-          <h3>Record sessions and review every frame</h3>
-          <p>Record a game automatically when it starts, track FPS (average, highest, lowest, and 1% low), mark lag moments with notes, and inspect interactive graphs in your Game History.</p>
-        </div>
-        <div class="highlight-media">
-          <button type="button" class="shot-btn" data-zoom="theme-nvidia.png" data-caption="APM Utility dashboard in the NVIDIA theme" aria-label="Enlarge game monitoring screenshot">
-            <img src="theme-nvidia.png" width="1915" height="1006" loading="lazy" alt="APM dashboard in the NVIDIA theme">
-          </button>
-        </div>
-      </article>
-
-      <article class="highlight-row">
-        <div class="highlight-text">
-          <span class="tag">Live monitoring</span>
-          <h3>Every sensor, explained clearly</h3>
-          <p>Watch CPU, GPU, RAM, motherboard, and storage readings with live temperature and usage graphs, plain <b class="ok">GOOD</b> labels, and an optional click-through Game Mode Overlay (Ctrl+Shift+G).</p>
-        </div>
-        <div class="highlight-media">
-          <button type="button" class="shot-btn" data-zoom="apm-latest.png" data-caption="Live CPU, GPU, RAM, motherboard and storage readings in APM Utility" aria-label="Enlarge live monitoring screenshot">
-            <img src="apm-latest.png" width="1730" height="939" loading="lazy" alt="APM Utility live hardware monitoring dashboard">
-          </button>
-        </div>
-      </article>
-    </div>
-
-    <!-- Other features grid -->
-    <div class="sub-head">
-      <h3>More built-in tools</h3>
-    </div>
-    <div class="feature-grid">
-      <div class="feature-card">
-        <span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
-        <h4>Stress tests</h4>
-        <p>Push your CPU, GPU, or RAM and watch how they cope, with built-in temperature safety stops.</p>
-      </div>
-      <div class="feature-card">
-        <span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg></span>
-        <h4>Benchmarks</h4>
-        <p>Measure your hardware and your internet speed right inside APM.</p>
-      </div>
-      <div class="feature-card">
-        <span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
-        <h4>Health reports</h4>
-        <p>Alerts for problems, plain <b class="ok">GOOD</b> labels, and a PC settings checkup.</p>
-      </div>
-      <div class="feature-card">
-        <span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
-        <h4>AI buddy</h4>
-        <p>An optional chat assistant that runs locally on your own PC through Ollama (64-bit Windows).</p>
-      </div>
-      <div class="feature-card">
-        <span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
-        <h4>EZ Mode</h4>
-        <p>A simpler view explaining your PC's status, costs, and readings in plain words.</p>
-      </div>
-      <div class="feature-card">
-        <span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
-        <h4>App usage</h4>
-        <p>Track which apps use your CPU, GPU, RAM, and estimated power.</p>
-      </div>
-      <div class="feature-card">
-        <span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>
-        <h4>PC specs</h4>
-        <p>View your hardware specs and quickly search across readings and settings.</p>
-      </div>
-      <div class="feature-card">
-        <span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></svg></span>
-        <h4>Fans and battery</h4>
-        <p>Check fan speeds and battery details alongside your core hardware sensors.</p>
-      </div>
-      <div class="feature-card">
-        <span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span>
-        <h4>Developer Console</h4>
-        <p>Live calculations, alert rules, function calls, AI prompts, and the code behind them.</p>
       </div>
     </div>
   </section>
 
-  <!-- Themes -->
-  <section class="section wrap" id="themes">
-    <div class="section-head">
-      <h2>Pick your look</h2>
-      <p>Choose Classic, Modern, or Retro at the top left of the app, then pick a style below it. Click any preview to enlarge.</p>
-    </div>
+  <!-- 2. HIGHLIGHTS & FEATURES -->
+  <section class="band band-alt" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Core Features</span>
+        <h2>Monitor, test, and record in one place</h2>
+        <p class="section-sub">Everything is built into a single ~50 MB app so you don't need separate tools for sensors, stress tests, and game FPS logs.</p>
+      </div>
 
-    <div class="theme-tabs" role="tablist" aria-label="Theme previews">
-      <button type="button" role="tab" aria-selected="true" aria-controls="theme-panel" id="tab-ios" data-src="theme-ios-glass.png" data-alt="APM dashboard in the iOS Glass theme" data-title="iOS Glass (Modern)" data-desc="Soft glass-like cards with rounded corners over a pastel blue, purple and pink background.">iOS Glass</button>
-      <button type="button" role="tab" aria-selected="false" aria-controls="theme-panel" id="tab-aero" data-src="theme-frutiger-aero.png" data-alt="APM dashboard in the Frutiger Aero theme" data-title="Frutiger Aero (Retro)" data-desc="Glossy blue panels, sky and green hills, for that bright late-2000s feel.">Frutiger Aero</button>
-      <button type="button" role="tab" aria-selected="false" aria-controls="theme-panel" id="tab-retro" data-src="theme-retro-default.png" data-alt="APM dashboard in the Default Retro theme" data-title="Default (Retro)" data-desc="Classic desktop windows with blue title bars and grey boxes, like an old Windows PC.">Retro Default</button>
-      <button type="button" role="tab" aria-selected="false" aria-controls="theme-panel" id="tab-nvidia" data-src="theme-nvidia.png" data-alt="APM dashboard in the NVIDIA theme" data-title="NVIDIA (Modern)" data-desc="A dark look with green highlights and an NVIDIA GTX 780 Ti in the background.">NVIDIA</button>
-    </div>
+      <div class="showcase-list">
+        <!-- Row 1: Electricity cost -->
+        <article class="showcase-row">
+          <div class="showcase-copy">
+            <span class="row-tag">Electricity cost</span>
+            <h3>See what your PC costs to run</h3>
+            <p>Track estimated wall power draw and real-time electricity cost across 16 supported currencies, with daily and monthly totals.</p>
+            <ul class="check-list">
+              <li>16 selectable currencies for live hourly and total cost</li>
+              <li>Covers PC hardware draw (excludes monitor and external devices)</li>
+              <li>Per-game electricity tracking across your play history</li>
+            </ul>
+          </div>
+          <div class="showcase-media">
+            <div class="window-frame">
+              <div class="window-bar" aria-hidden="true">
+                <span class="win-dots"><i></i><i></i><i></i></span>
+                <span class="win-title">Power Draw &amp; Cost Estimates</span>
+              </div>
+              <button type="button" class="zoom-trigger" data-zoom="theme-ios-glass.png" data-caption="Power draw and electricity cost estimates in APM Utility (iOS Glass theme)" aria-label="Enlarge power and cost screenshot">
+                <img src="theme-ios-glass.png" width="1919" height="1007" loading="lazy" alt="APM dashboard in the iOS Glass theme">
+                <span class="zoom-badge" aria-hidden="true">Enlarge</span>
+              </button>
+            </div>
+          </div>
+        </article>
 
-    <div class="theme-stage" id="theme-panel" role="tabpanel" aria-labelledby="tab-ios">
-      <button type="button" class="shot-btn theme-preview-btn" id="theme-zoom" data-zoom="theme-ios-glass.png" data-caption="iOS Glass (Modern) — Soft glass-like cards with rounded corners over a pastel blue, purple and pink background." aria-label="Enlarge theme preview">
-        <img id="theme-img" src="theme-ios-glass.png" width="1919" height="1007" loading="lazy" alt="APM dashboard in the iOS Glass theme">
-        <span class="zoom-hint" aria-hidden="true">Click to enlarge</span>
-      </button>
-      <div class="theme-meta">
-        <strong id="theme-title">iOS Glass (Modern)</strong>
-        <p id="theme-desc">Soft glass-like cards with rounded corners over a pastel blue, purple and pink background.</p>
+        <!-- Row 2: Game reports -->
+        <article class="showcase-row reverse">
+          <div class="showcase-copy">
+            <span class="row-tag">Game reports</span>
+            <h3>Automatic game recording with FPS</h3>
+            <p>APM detects games automatically—windowed, borderless, or fullscreen—and saves a complete performance and temperature report.</p>
+            <ul class="check-list">
+              <li>Average, highest, lowest, and 1% low FPS in reports and CSV</li>
+              <li>Interactive zoomable graphs for FPS, temperatures, load, and watts</li>
+              <li>Mark moments during gameplay with notes and works alongside anti-cheat</li>
+            </ul>
+          </div>
+          <div class="showcase-media">
+            <div class="window-frame">
+              <div class="window-bar" aria-hidden="true">
+                <span class="win-dots"><i></i><i></i><i></i></span>
+                <span class="win-title">Game Detection &amp; Session Reports</span>
+              </div>
+              <button type="button" class="zoom-trigger" data-zoom="theme-nvidia.png" data-caption="APM Utility in the NVIDIA theme with live monitoring and game tools" aria-label="Enlarge game reports screenshot">
+                <img src="theme-nvidia.png" width="1915" height="1006" loading="lazy" alt="APM dashboard in the NVIDIA theme">
+                <span class="zoom-badge" aria-hidden="true">Enlarge</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 3: Live monitoring -->
+        <article class="showcase-row">
+          <div class="showcase-copy">
+            <span class="row-tag">Live monitoring</span>
+            <h3>Every sensor, clearly rated</h3>
+            <p>Read CPU, GPU, RAM, motherboard, and storage sensors at a glance, backed by live graphs and plain <b class="ok">GOOD</b> status labels.</p>
+            <ul class="check-list">
+              <li>Works across desktops, laptops, and hardware brands</li>
+              <li>Theme-matched in-game overlay with fast 0.1s sample rates</li>
+              <li>Powered by LibreHardwareMonitor and PawnIO (included offline)</li>
+            </ul>
+          </div>
+          <div class="showcase-media">
+            <div class="window-frame">
+              <div class="window-bar" aria-hidden="true">
+                <span class="win-dots"><i></i><i></i><i></i></span>
+                <span class="win-title">CPU · GPU · RAM · Motherboard · Storage</span>
+              </div>
+              <button type="button" class="zoom-trigger" data-zoom="apm-latest.png" data-caption="Live CPU, GPU, RAM, motherboard and storage sensor dashboard" aria-label="Enlarge live monitoring screenshot">
+                <img src="apm-latest.png" width="1730" height="939" loading="lazy" alt="APM Utility live hardware monitoring dashboard">
+                <span class="zoom-badge" aria-hidden="true">Enlarge</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 9 Other Features Grid -->
+      <div class="sub-section-head">
+        <h3>Nine more built-in tools</h3>
+        <p>Included out of the box—no separate utilities to hunt down.</p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <h4>Stress tests</h4>
+          <p>Push your CPU, GPU, or RAM and watch how they cope, with built-in maximum-temperature safety stops.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg></div>
+          <h4>Benchmarks</h4>
+          <p>Measure your hardware performance and test your internet speed from the same window.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+          <h4>Health reports</h4>
+          <p>Automatic alerts for problems, plain <b class="ok">GOOD</b> labels, and a PC settings checkup.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <h4>AI buddy</h4>
+          <p>An optional local chat assistant that runs quietly on your own PC via Ollama (64-bit Windows).</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+          <h4>EZ Mode</h4>
+          <p>A clean, simplified view that explains hardware readings and power costs in everyday words.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></div>
+          <h4>App usage</h4>
+          <p>See per-application CPU, GPU, RAM, and estimated power consumption at a glance.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div>
+          <h4>PC specs</h4>
+          <p>Inspect your full hardware specifications and search across readings and settings.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></svg></div>
+          <h4>Fans and battery</h4>
+          <p>Monitor cooling fan speeds and laptop battery health alongside your core sensors.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
+          <h4>Developer Console</h4>
+          <p>View live calculations, alert rules, function calls, AI prompts, and the code behind them.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- My story (app links directly to #story) -->
-  <section class="section wrap" id="story">
-    <div class="section-head">
-      <h2>From a text window to a full app</h2>
-    </div>
+  <!-- 3. THEMES -->
+  <section class="band" id="themes">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Customization</span>
+        <h2>Pick your look</h2>
+        <p class="section-sub">APM includes Classic, Modern, and Retro themes. Pick a mode at the top left of the app, then choose a style below it.</p>
+      </div>
 
-    <blockquote class="story-quote">
-      <p>“No single monitoring tool could do it all. Some can only test, some can only benchmark, some can only record. I wanted everything in one place, so I made it.”</p>
-      <cite>Allen Mejia, creator of APM Utility</cite>
-    </blockquote>
+      <div class="tabs-bar">
+        <div class="seg-tabs" role="tablist" aria-label="Theme previews">
+          <button type="button" role="tab" aria-selected="true" aria-controls="theme-panel" id="tab-ios" data-src="theme-ios-glass.png" data-alt="APM dashboard in the iOS Glass theme" data-title="iOS Glass (Modern)" data-desc="Soft glass-like cards with rounded corners over a pastel blue, purple and pink background.">iOS Glass</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="theme-panel" id="tab-aero" data-src="theme-frutiger-aero.png" data-alt="APM dashboard in the Frutiger Aero theme" data-title="Frutiger Aero (Retro)" data-desc="Glossy blue panels, sky and green hills, for that bright late-2000s feel.">Frutiger Aero</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="theme-panel" id="tab-retro" data-src="theme-retro-default.png" data-alt="APM dashboard in the Default theme" data-title="Default (Retro)" data-desc="Classic desktop windows with blue title bars and grey boxes, like an old Windows PC.">Default (Retro)</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="theme-panel" id="tab-nvidia" data-src="theme-nvidia.png" data-alt="APM dashboard in the NVIDIA theme" data-title="NVIDIA (Modern)" data-desc="A dark look with green highlights and an NVIDIA GTX 780 Ti in the background.">NVIDIA</button>
+        </div>
+      </div>
 
-    <div class="compare">
-      <figure>
-        <button type="button" class="shot-btn" data-zoom="apm-first.png" data-caption="First version — A console window listing sensor readings." aria-label="Enlarge first version screenshot">
-          <img src="apm-first.png" width="909" height="524" loading="lazy" alt="First version of APM, a text-only console window">
+      <div class="theme-stage window-frame" id="theme-panel" role="tabpanel" aria-labelledby="tab-ios">
+        <div class="window-bar">
+          <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <strong class="win-title" id="theme-title">iOS Glass (Modern)</strong>
+        </div>
+        <button type="button" class="zoom-trigger" id="theme-zoom" data-zoom="theme-ios-glass.png" data-caption="iOS Glass (Modern) — Soft glass-like cards with rounded corners over a pastel blue, purple and pink background." aria-label="Enlarge selected theme screenshot">
+          <img id="theme-img" src="theme-ios-glass.png" width="1919" height="1007" loading="lazy" alt="APM dashboard in the iOS Glass theme">
+          <span class="zoom-badge" aria-hidden="true">Click to enlarge</span>
         </button>
-        <figcaption><b>First version.</b> A console window listing sensor readings.</figcaption>
-      </figure>
-      <figure>
-        <button type="button" class="shot-btn" data-zoom="apm-latest.png" data-caption="Today — A full dashboard with tests, recording, costs and an AI buddy." aria-label="Enlarge latest version screenshot">
-          <img src="apm-latest.png" width="1730" height="939" loading="lazy" alt="Latest version of APM with a graphical dashboard">
-        </button>
-        <figcaption><b>Today.</b> A full dashboard with tests, recording, costs and an AI buddy.</figcaption>
-      </figure>
+        <div class="theme-caption">
+          <p id="theme-desc">Soft glass-like cards with rounded corners over a pastel blue, purple and pink background.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Download -->
-  <section class="section wrap" id="download">
-    <div class="section-head">
-      <h2>Download APM</h2>
-      <p>Free for Windows 10 and 11. Pick the card that matches your PC.</p>
-    </div>
+  <!-- 4. MY STORY (#story is linked directly from inside APM Utility) -->
+  <section class="band band-alt" id="story">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">My Story</span>
+        <h2>From a text window to a full app</h2>
+        <p class="section-sub">Free at the moment—my way of giving back to the PC community, especially my best friends.</p>
+      </div>
 
-    <div class="download-grid">
-      <article class="dl-card primary-card">
-        <span class="badge">Recommended for new PCs</span>
-        <h3>New user</h3>
-        <p>Don't have APM yet? Download the offline installer (<code>APM_Utility_Setup</code>). If it downloads as a .zip, extract it first.</p>
-        <a class="btn" id="setup" href="https://github.com/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases/latest">Download installer</a>
-        <p class="dl-meta" id="setup-count" hidden></p>
-      </article>
+      <blockquote class="quote-card">
+        <p>“No single monitoring tool could do it all. Some can only test, some can only benchmark, some can only record. I wanted everything in one place, so I made it.”</p>
+        <footer>— <strong>Allen Mejia</strong>, creator of APM Utility</footer>
+      </blockquote>
 
-      <article class="dl-card">
-        <span class="badge muted-badge">Current version: <span class="version">12.26.V79.7</span></span>
-        <h3>Existing user</h3>
-        <p><strong>Have V78 or newer?</strong> APM updates itself — open <b>Options → Check all updates</b> inside the app. Versions older than V78 can download the file starting with <code>APM_Update</code> below.</p>
-        <a class="btn alt" id="update" href="https://github.com/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases/latest">Download update</a>
-        <p class="dl-meta" id="update-count" hidden></p>
-      </article>
-    </div>
+      <div class="compare-grid">
+        <figure class="compare-card">
+          <div class="compare-head">
+            <span class="step-pill">First version</span>
+          </div>
+          <button type="button" class="zoom-trigger compare-shot" data-zoom="apm-first.png" data-caption="First version — A console window listing sensor readings." aria-label="Enlarge first version screenshot">
+            <img src="apm-first.png" width="909" height="524" loading="lazy" alt="First version of APM, a text-only console window">
+            <span class="zoom-badge" aria-hidden="true">Enlarge</span>
+          </button>
+          <figcaption>A simple text-only console window listing hardware sensor readings.</figcaption>
+        </figure>
 
-    <!-- LATEST UPDATE: filled automatically by script.js when a GitHub release is published -->
-    <div class="whats-new" id="latest">
-      <h3>What’s new in version <span class="version">12.26.V79.7</span></h3>
-      <ul id="notes">
-        <li>Fixed the crash in Electricity → game report: picking a recorded session no longer shows “The property ‘Samples’ cannot be found on this object”, and the session curve now loads</li>
-        <li>Fixed the “Open Full FPS + Power Graph” button in the game power report, which did nothing; it now opens the full interactive graph of the selected session</li>
-        <li>Settings order is now: APM Utility version, General, Updates, AI models, Games, then the other sections</li>
-      </ul>
-      <details class="earlier-notes">
-        <summary>Earlier: version 12.26.V74.3</summary>
-        <h4>New</h4>
-        <ul>
-          <li>Record games automatically when they start</li>
-          <li>Developer Console shows live calculations, alert rules, function calls, AI prompts and the code behind them</li>
-          <li>Game recordings now measure FPS (average, highest, lowest and 1% low) in the report and the Excel (CSV) files</li>
-          <li>Interactive graph after a recording for FPS, temperatures and load: use the wheel to zoom, drag to move and double-click to reset</li>
-          <li>New graph views: all readings overlaid, and FPS vs. watts</li>
-        </ul>
-        <h4>Improved</h4>
-        <ul>
-          <li>Automatic game recording is now on by default, and every change to this setting asks you to confirm</li>
-          <li>The Record button is on by default, and turning game detection off or on now asks you to confirm</li>
-          <li>Ollama no longer opens its own window when the PC starts; APM runs it quietly in the background</li>
-          <li>Game detection was rebuilt: windowed games are detected too, the panel stays after a recording, and GMM starts when you record</li>
-        </ul>
-        <h4>Fixed</h4>
-        <ul>
-          <li>In Classic, scrolling in Options no longer changes settings by accident</li>
-          <li>Games outside the usual launcher folders are now detected when they run borderless or full screen</li>
-          <li>The mouse pointer should no longer flicker while GMM is running</li>
-          <li>Game detection now follows fast exits and restarts, so the next game is picked up in about a second</li>
-          <li>New games are recognized without restarting APM, in full screen, borderless or windowed mode</li>
-          <li>Game History can open the interactive graph of each session recorded from this version on</li>
-          <li>GMM has two faster sample rates: 0.1 and 0.15 seconds</li>
-          <li>GMM now shows one FPS number, including generated frames when frame generation is on</li>
-          <li>The GMM window and overlay now match your selected theme</li>
-          <li>About the Software now links to the story of how APM started, on this website</li>
-          <li>The creator details are now encrypted</li>
-          <li>Developer Console uses much less work and memory; function tracing is off until you turn it on</li>
-          <li>Developer Console has a color for each function and a dark terminal screen, and scrolling up no longer jumps back down</li>
-          <li>In Classic, the Developer Console button now sits under the GMM button</li>
-        </ul>
-      </details>
+        <figure class="compare-card">
+          <div class="compare-head">
+            <span class="step-pill gold-pill">Today</span>
+          </div>
+          <button type="button" class="zoom-trigger compare-shot" data-zoom="apm-latest.png" data-caption="Today — A full dashboard with tests, recording, costs and an AI buddy." aria-label="Enlarge current version screenshot">
+            <img src="apm-latest.png" width="1730" height="939" loading="lazy" alt="Latest version of APM with a graphical dashboard">
+            <span class="zoom-badge" aria-hidden="true">Enlarge</span>
+          </button>
+          <figcaption>A full graphical dashboard with stress tests, recording, power costs, and a local AI buddy.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
-  <!-- Help: Install / Update tabs, privacy notes, FAQ -->
-  <section class="section wrap" id="help">
-    <div class="section-head">
-      <h2>Help &amp; guides</h2>
-      <p>Step-by-step instructions for installing, updating, and getting answers.</p>
-    </div>
+  <!-- 5. DOWNLOAD & WHAT'S NEW -->
+  <section class="band" id="download">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Get Started</span>
+        <h2>Download APM Utility</h2>
+        <p class="section-sub">Choose the right option below so you get up and running in seconds.</p>
+      </div>
 
-    <div class="help-tabs" role="tablist" aria-label="Install and update guides">
-      <button type="button" role="tab" aria-selected="true" aria-controls="install" id="tab-install">Install</button>
-      <button type="button" role="tab" aria-selected="false" aria-controls="how-to-update" id="tab-update">Update</button>
-    </div>
+      <div class="download-grid">
+        <!-- Card 1: New User -->
+        <article class="dl-card dl-featured">
+          <div class="dl-top">
+            <span class="step-pill gold-pill">New User</span>
+            <h3>Install on a new PC</h3>
+            <p>Don't have APM installed yet? Download <code>APM_Utility_Setup</code>. It includes the offline sensor drivers and works without internet.</p>
+          </div>
+          <div class="dl-note-box">
+            <p><strong>Tip:</strong> If your browser downloads a <code>.zip</code>, right-click and <b>Extract All</b> first, then run <code>APM_Utility_Setup</code>.</p>
+          </div>
+          <div class="dl-footer">
+            <a class="btn btn-full" id="setup" href="https://github.com/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases/latest">Download installer (APM_Utility_Setup)</a>
+            <p class="dl-count" id="setup-count" hidden></p>
+          </div>
+        </article>
 
-    <div class="help-panel" id="install" role="tabpanel" aria-labelledby="tab-install">
-      <h3>How to install APM</h3>
-      <ol>
-        <li>Under <a href="#download">Download APM</a>, press <b>Download installer</b>.</li>
-        <li>If the file is a .zip, right-click it and choose <b>Extract All</b>.</li>
-        <li>Open the installer (<b>APM_Utility_Setup</b>). Click <b>Yes</b> if Windows asks for administrator permission.</li>
-        <li>Let it finish installing, then open APM Utility.</li>
-      </ol>
-    </div>
+        <!-- Card 2: Existing User -->
+        <article class="dl-card">
+          <div class="dl-top">
+            <span class="step-pill">Existing User · <span class="version">12.26.V79.7</span></span>
+            <h3>Update an existing copy</h3>
+            <p>How you update depends on which version you currently have:</p>
+          </div>
+          <div class="dl-split-rules">
+            <div class="rule-item">
+              <strong>Have V78 or newer?</strong>
+              <span>No download needed here—open APM and click <b>Options → Check all updates</b>.</span>
+            </div>
+            <div class="rule-item">
+              <strong>Older than V78?</strong>
+              <span>Download the <code>APM_Update</code> <code>.zip</code> below once (keep it zipped). After that, APM updates itself.</span>
+            </div>
+          </div>
+          <div class="dl-footer">
+            <a class="btn alt btn-full" id="update" href="https://github.com/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases/latest">Download update file (APM_Update)</a>
+            <p class="dl-count" id="update-count" hidden></p>
+          </div>
+        </article>
+      </div>
 
-    <div class="help-panel" id="how-to-update" role="tabpanel" aria-labelledby="tab-update" hidden>
-      <h3>How to update APM</h3>
-      <h4>You have V78 or newer</h4>
-      <p>APM looks for a new version once a day and shows you what is new. Press <b>Update</b> and it does the rest. To look right away, go to <b>Options → Check all updates</b>.</p>
-      <h4>You have an older version</h4>
-      <p>Update with the file one last time. After that, APM updates itself.</p>
-      <ol>
-        <li>Press <b>Download update</b> above. Don’t extract the .zip, and keep its name starting with <b>APM_Update</b>.</li>
-        <li>Leave it in your <b>Downloads</b> folder or on your <b>Desktop</b>.</li>
-        <li>Open APM Utility. If it asks to update, click <b>Yes</b>.</li>
-        <li>If it doesn’t ask, go to <b>Options → Check all updates</b>. If the file is in another folder, use <b>Options → Install update file...</b></li>
-        <li>APM closes and reopens with the new version. If it doesn’t reopen, open it yourself.</li>
-        <li>Check the version number in <b>Options</b>.</li>
-      </ol>
-      <p>Need an older version again? Go to <b>Options → Choose version...</b></p>
-    </div>
+      <!-- LATEST UPDATE: automatically updated by script.js from GitHub Releases -->
+      <div class="release-card" id="latest">
+        <div class="release-head">
+          <h3>What’s new in version <span class="version">12.26.V79.7</span></h3>
+        </div>
+        <ul id="notes" class="release-list">
+          <li>Fixed the crash in Electricity → game report: picking a recorded session no longer shows “The property ‘Samples’ cannot be found on this object”, and the session curve now loads</li>
+          <li>Fixed the “Open Full FPS + Power Graph” button in the game power report, which did nothing; it now opens the full interactive graph of the selected session</li>
+          <li>Settings order is now: APM Utility version, General, Updates, AI models, Games, then the other sections</li>
+        </ul>
 
-    <div class="privacy-box">
-      <h3>Privacy &amp; safety</h3>
-      <ul>
-        <li>Runs locally on your PC — no spying or data collection.</li>
-        <li>Once a day it checks GitHub for a newer version without sending anything about you or your readings. You can turn that off in Options.</li>
-        <li>Windows may warn about apps it doesn't recognize; only continue if you downloaded APM from this page.</li>
-      </ul>
+        <details class="acc-item earlier-acc">
+          <summary>Earlier highlights: version 12.26.V74.3</summary>
+          <div class="acc-body">
+            <h4>New</h4>
+            <ul>
+              <li>Record games automatically when they start</li>
+              <li>Developer Console shows live calculations, alert rules, function calls, AI prompts and the code behind them</li>
+              <li>Game recordings now measure FPS (average, highest, lowest and 1% low) in the report and the Excel (CSV) files</li>
+              <li>Interactive graph after a recording for FPS, temperatures and load: use the wheel to zoom, drag to move and double-click to reset</li>
+              <li>New graph views: all readings overlaid, and FPS vs. watts</li>
+            </ul>
+            <h4>Improved</h4>
+            <ul>
+              <li>Automatic game recording is now on by default, and every change to this setting asks you to confirm</li>
+              <li>The Record button is on by default, and turning game detection off or on now asks you to confirm</li>
+              <li>Ollama no longer opens its own window when the PC starts; APM runs it quietly in the background</li>
+              <li>Game detection was rebuilt: windowed games are detected too, the panel stays after a recording, and GMM starts when you record</li>
+            </ul>
+            <h4>Fixed</h4>
+            <ul>
+              <li>In Classic, scrolling in Options no longer changes settings by accident</li>
+              <li>Games outside the usual launcher folders are now detected when they run borderless or full screen</li>
+              <li>The mouse pointer should no longer flicker while GMM is running</li>
+              <li>Game detection now follows fast exits and restarts, so the next game is picked up in about a second</li>
+              <li>New games are recognized without restarting APM, in full screen, borderless or windowed mode</li>
+              <li>Game History can open the interactive graph of each session recorded from this version on</li>
+              <li>GMM has two faster sample rates: 0.1 and 0.15 seconds</li>
+              <li>GMM now shows one FPS number, including generated frames when frame generation is on</li>
+              <li>The GMM window and overlay now match your selected theme</li>
+              <li>About the Software now links to the story of how APM started, on this website</li>
+              <li>The creator details are now encrypted</li>
+              <li>Developer Console uses much less work and memory; function tracing is off until you turn it on</li>
+              <li>Developer Console has a color for each function and a dark terminal screen, and scrolling up no longer jumps back down</li>
+              <li>In Classic, the Developer Console button now sits under the GMM button</li>
+            </ul>
+          </div>
+        </details>
+      </div>
     </div>
+  </section>
 
-    <div id="faq" class="faq-block">
-      <h3>Questions and answers</h3>
-      <h4>About APM</h4>
-      <details><summary>Is APM free?</summary><p>Yes, APM is free at the moment. I want to give back to the PC community, especially to my best friends.</p></details>
-      <details><summary>Which Windows versions does it run on?</summary><p>Windows 10 (32-bit or 64-bit) and Windows 11. The optional AI buddy needs 64-bit Windows.</p></details>
-      <details><summary>How much RAM and storage does it need?</summary><p>A PC with around 4 GB of RAM is enough for APM, which uses about 400 MB. It takes up around 50 MB of storage or less. The optional AI buddy needs extra space and memory.</p></details>
-      <details><summary>Does it work on laptops and different brands?</summary><p>Of course.</p></details>
-      <details><summary>Do I need internet to install it?</summary><p>No. The installer works offline. If you are online and there is a newer driver, it updates to the latest one.</p></details>
-      <h4>Privacy and safety</h4>
-      <details><summary>Does APM collect my data?</summary><p>No. It runs locally on your PC. No spying! Once a day it asks GitHub whether there is a new version, without sending anything about you or your PC’s readings. You can turn that off in Options.</p></details>
-      <details><summary>Will my antivirus or Windows flag it?</summary><p>It has never been flagged on any PC I have tested. Windows may still warn you about apps it doesn’t recognize, so only continue if you downloaded APM from this page.</p></details>
-      <details><summary>Why does APM ask for administrator rights?</summary><p>It reads hardware sensors, which needs elevated access on Windows.</p></details>
-      <details><summary>Are stress tests safe?</summary><p>APM has a built-in stop that ends the test when your hardware reaches its maximum temperature. The limit depends on the hardware; for example, some Intel CPUs can run hotter than some AMD CPUs. Your PC will still get hot and draw more power, so keep an eye on it.</p></details>
-      <h4>Using APM</h4>
-      <details><summary>Do I need to install Ollama for the AI buddy?</summary><p>APM installs it for you. After installing APM, click “Download AI” under the AI chat box. It is optional, so skip it if you don’t want an AI buddy.</p></details>
-      <details><summary>Does game recording work with anti-cheat?</summary><p>I have had no problems with anti-cheat.</p></details>
-      <details><summary>How accurate are the power and cost figures?</summary><p>They are estimates, and in my experience very accurate. They cover the PC only, not your monitor or other devices that APM can’t read.</p></details>
-      <details><summary>How do I uninstall APM?</summary><p>Press the Uninstall button in Options.</p></details>
+  <!-- 6. HELP & FAQ -->
+  <section class="band band-alt" id="help">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Support &amp; Guides</span>
+        <h2>Installation, updates &amp; FAQ</h2>
+        <p class="section-sub">Quick step-by-step instructions, privacy details, and answers to common questions.</p>
+      </div>
+
+      <div class="help-layout">
+        <div class="guide-card">
+          <div class="seg-tabs" role="tablist" aria-label="Install and update guides">
+            <button type="button" role="tab" aria-selected="true" aria-controls="install" id="tab-install">How to install</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="how-to-update" id="tab-update">How to update</button>
+          </div>
+
+          <div class="guide-panel" id="install" role="tabpanel" aria-labelledby="tab-install">
+            <h3>Installing APM on a new PC</h3>
+            <ol class="step-list">
+              <li>Under <a href="#download">Download APM</a>, press <b>Download installer</b>.</li>
+              <li>If the downloaded file is a <code>.zip</code>, right-click it and choose <b>Extract All</b>.</li>
+              <li>Open <b>APM_Utility_Setup</b>. Click <b>Yes</b> when Windows asks for administrator permission.</li>
+              <li>Let setup finish, then launch <b>APM Utility</b>.</li>
+            </ol>
+          </div>
+
+          <div class="guide-panel" id="how-to-update" role="tabpanel" aria-labelledby="tab-update" hidden>
+            <h3>Updating APM Utility</h3>
+            <div class="update-callout">
+              <strong>You have V78 or newer:</strong> APM checks once a day and shows what's new—just press <b>Update</b>, or open <b>Options → Check all updates</b> anytime.
+            </div>
+            <h4>Updating from a version older than V78</h4>
+            <ol class="step-list">
+              <li>Press <b>Download update file</b> above. Do not extract the <code>.zip</code>, and keep its name starting with <b>APM_Update</b>.</li>
+              <li>Leave the file in your <b>Downloads</b> folder or on your <b>Desktop</b>.</li>
+              <li>Open APM Utility and click <b>Yes</b> when offered, or go to <b>Options → Check all updates</b> (or <b>Install update file...</b>).</li>
+              <li>APM restarts into the new version. Need an older build? Use <b>Options → Choose version...</b></li>
+            </ol>
+          </div>
+        </div>
+
+        <aside class="privacy-card" aria-label="Privacy notes">
+          <div class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>Privacy first</h3>
+          <ul class="check-list">
+            <li><strong>100% local:</strong> APM runs on your PC with zero spying or telemetry.</li>
+            <li><strong>Quiet version check:</strong> Once a day it checks GitHub for a newer release without sending any personal or hardware data (can be turned off in Options).</li>
+            <li><strong>Safe downloads:</strong> Windows may warn about unrecognized apps; only run installers downloaded from this official page.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div class="faq-container" id="faq">
+        <h3 class="faq-heading">Frequently asked questions</h3>
+
+        <div class="faq-group">
+          <span class="faq-cat">About APM</span>
+          <details class="acc-item"><summary>Is APM free?</summary><div class="acc-body"><p>Yes, APM is free at the moment. I want to give back to the PC community, especially to my best friends.</p></div></details>
+          <details class="acc-item"><summary>Which Windows versions does it run on?</summary><div class="acc-body"><p>Windows 10 (32-bit or 64-bit) and Windows 11. The optional AI buddy needs 64-bit Windows.</p></div></details>
+          <details class="acc-item"><summary>How much RAM and storage does it need?</summary><div class="acc-body"><p>A PC with around 4 GB of RAM is enough for APM, which uses about 400 MB. It takes up around 50 MB of storage or less. The optional AI buddy needs extra space and memory.</p></div></details>
+          <details class="acc-item"><summary>Does it work on laptops and different brands?</summary><div class="acc-body"><p>Of course.</p></div></details>
+          <details class="acc-item"><summary>Do I need internet to install it?</summary><div class="acc-body"><p>No. The installer works offline. If you are online and there is a newer driver, it updates to the latest one.</p></div></details>
+        </div>
+
+        <div class="faq-group">
+          <span class="faq-cat">Privacy &amp; safety</span>
+          <details class="acc-item"><summary>Does APM collect my data?</summary><div class="acc-body"><p>No. It runs locally on your PC. No spying! Once a day it asks GitHub whether there is a new version, without sending anything about you or your PC’s readings. You can turn that off in Options.</p></div></details>
+          <details class="acc-item"><summary>Will my antivirus or Windows flag it?</summary><div class="acc-body"><p>It has never been flagged on any PC I have tested. Windows may still warn you about apps it doesn’t recognize, so only continue if you downloaded APM from this page.</p></div></details>
+          <details class="acc-item"><summary>Why does APM ask for administrator rights?</summary><div class="acc-body"><p>It reads hardware sensors, which needs elevated access on Windows.</p></div></details>
+          <details class="acc-item"><summary>Are stress tests safe?</summary><div class="acc-body"><p>APM has a built-in stop that ends the test when your hardware reaches its maximum temperature. The limit depends on the hardware; for example, some Intel CPUs can run hotter than some AMD CPUs. Your PC will still get hot and draw more power, so keep an eye on it.</p></div></details>
+        </div>
+
+        <div class="faq-group">
+          <span class="faq-cat">Using APM</span>
+          <details class="acc-item"><summary>Do I need to install Ollama for the AI buddy?</summary><div class="acc-body"><p>APM installs it for you. After installing APM, click “Download AI” under the AI chat box. It is optional, so skip it if you don’t want an AI buddy.</p></div></details>
+          <details class="acc-item"><summary>Does game recording work with anti-cheat?</summary><div class="acc-body"><p>I have had no problems with anti-cheat.</p></div></details>
+          <details class="acc-item"><summary>How accurate are the power and cost figures?</summary><div class="acc-body"><p>They are estimates, and in my experience very accurate. They cover the PC only, not your monitor or other devices that APM can’t read.</p></div></details>
+          <details class="acc-item"><summary>How do I uninstall APM?</summary><div class="acc-body"><p>Press the Uninstall button in Options.</p></div></details>
+        </div>
+      </div>
     </div>
   </section>
 </main>
 
-<!-- Footer: Donate, Contact, Bug Report, Credits -->
+<!-- 7. FOOTER: Donate, Contact, Bug Report, Credits (No phone number) -->
 <footer class="site-footer" id="contact">
   <div class="wrap">
-    <div class="footer-grid">
-      <div id="donate" class="donate-card">
-        <h3>Support APM</h3>
-        <p>APM is free. If it helped you and you would like to give something back, any donation is appreciated. Scan this code with GCash or another app that supports InstaPay. Transfer fees may apply.</p>
-        <img class="qr" src="gcash-qr.png" width="450" height="685" loading="lazy" alt="GCash InstaPay QR code for donating to Allen Mejia">
-        <p class="req">Before you send, check that the account name shows <b>MA***N AL**N M.</b></p>
+    <div class="footer-cards">
+      <div class="footer-card donate-box" id="donate">
+        <img class="qr-img" src="gcash-qr.png" width="450" height="685" loading="lazy" alt="GCash InstaPay QR code for donating to Allen Mejia">
+        <div class="donate-copy">
+          <span class="row-tag">Donate</span>
+          <h3>Support APM</h3>
+          <p>APM is free. If it helped you and you would like to give something back, scan this QR code with GCash or any InstaPay app. Transfer fees may apply.</p>
+          <p class="verify-pill">Verify account name: <strong>MA***N AL**N M.</strong></p>
+        </div>
       </div>
 
-      <div class="contact-col">
-        <h3>Contact &amp; feedback</h3>
-        <p>Want to collaborate, ask a question, or suggest an upgrade? Reach out or report a bug on GitHub.</p>
-        <ul class="contact-list">
-          <li><a href="mailto:martinmejia2300@gmail.com">martinmejia2300@gmail.com</a></li>
-          <li><a href="https://www.facebook.com/AdminMuffer/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
-          <li><a href="https://www.linkedin.com/in/martinallenmejia/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><a class="bug-link" href="https://github.com/BiLLFOX23/Allen-s-PC-Monitoring-Utility/issues" target="_blank" rel="noopener noreferrer">Report a bug (GitHub Issues)</a></li>
-        </ul>
+      <div class="footer-card contact-box">
+        <span class="row-tag">Get in touch</span>
+        <h3>Contact &amp; bug reports</h3>
+        <p>Want to collaborate, ask a question, or suggest an upgrade? Reach out directly or open an issue on GitHub.</p>
+        <div class="contact-links">
+          <a class="contact-pill" href="mailto:martinmejia2300@gmail.com">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            martinmejia2300@gmail.com
+          </a>
+          <a class="contact-pill" href="https://github.com/BiLLFOX23/Allen-s-PC-Monitoring-Utility/issues" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Report a bug
+          </a>
+          <a class="contact-pill" href="https://www.facebook.com/AdminMuffer/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            Facebook
+          </a>
+          <a class="contact-pill" href="https://www.linkedin.com/in/martinallenmejia/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+          </a>
+        </div>
       </div>
     </div>
 
-    <div class="credits">
+    <div class="credits-bar">
       <p><b>Credits.</b> Created and owned by Allen Mejia. Project Manager: William Esguerra. Lead QA: Jheruwil Demetrio. Compiled with Anthropic’s Claude Sonnet 5.6 Extra, Claude Opus, OpenAI’s GPT-6, and Google’s Gemini Neon, Gemini Carbon, Gemini Helium, Gemini Hydrogen, and Gemini Antigravity.</p>
       <p><b>Built with.</b> Windows PowerShell 5.1 (.NET Framework), LibreHardwareMonitor 0.9.6 (sensors) and PawnIO (temperature sensor driver), both in the offline setup; Intel PresentMon (FPS and frame-time tracking); RivaTuner Statistics Server (RTSS) for optional exclusive-fullscreen overlays; OpenCL and OpenGL (GPU stress tests and benchmarks). Ollama runs the AI, with Qwen 3.5 and Tencent Hunyuan (community package alibayram/hunyuan).</p>
     </div>
   </div>
 </footer>
 
-<!-- Lightbox modal for enlarging screenshots -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" hidden>
-  <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">
-    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+<!-- Lightbox modal -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged screenshot" hidden>
+  <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview (Esc)">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
   </button>
   <figure class="lightbox-figure">
     <img id="lightbox-img" src="" alt="">
