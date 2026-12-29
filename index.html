@@ -33,7 +33,7 @@
     <div><h3>Live monitoring</h3><p>CPU, GPU, RAM, motherboard and storage readings, with temperature and usage graphs.</p></div>
     <div><h3>Stress tests</h3><p>Push your CPU, GPU or RAM and watch how they cope.</p></div>
     <div><h3>Benchmarks</h3><p>Measure your hardware and your internet speed.</p></div>
-    <div><h3>Power and cost</h3><p>Estimated power draw at the wall and what it costs in pesos.</p></div>
+    <div><h3>Power and cost</h3><p>Estimated power draw at the wall and what it costs in 16 supported currencies.</p></div>
     <div><h3>Recording and game reports</h3><p>Record a session, mark moments with notes and look back at your game history.</p></div>
     <div><h3>Health reports</h3><p>Alerts for problems, plain <b class="ok">GOOD</b> labels and a PC settings checkup.</p></div>
     <div><h3>AI buddy</h3><p>A chat assistant that runs on your own PC through Ollama.</p></div>
@@ -73,12 +73,15 @@
      The text below is only shown when GitHub cannot be reached.
 -->
 <section id="latest">
-  <h2>What’s new in version <span class="version">12.26.V79.4</span></h2>
+  <h2>What’s new in version <span class="version">12.26.V79.5</span></h2>
   <ul id="notes">
-    <li>Calibrated GPU Benchmark to the PassMark G3D Mark scale using a 1080p 2x2 SSAA FurMark Furry Donut pass (fixes inflated 300k+ GPU scores across entry-level to flagship GPUs)</li>
-    <li>Fixed Compare with AI / Online chat error (ChatRequest.messages) and added live online PassMark score lookup so AI Chat compares your CPU/GPU against live online averages and nearby rivals</li>
-    <li>Bundled Intel PresentMon 2.6.1 directly in APM and protected PresentMon across the Update Wizard, fallback updater, Version Switcher, and Setup installer so newer versions never revert</li>
-    <li>Fixed AMD Radeon OpenCL device naming in GPU benchmarks (shows real GPU board name instead of internal gfx ISA code)</li>
+    <li>Replaced the GPU Benchmark &amp; Triple T Furry Donut with an animated Cute and Furry Dancing Cat shader (22-shell volumetric combed hair &amp; fur strands, calibrated to PassMark G3D Mark)</li>
+    <li>Redesigned EZ Mode with responsive 2-column cards, 3-tile Electricity summary, jump navigation bar, compact per-core grid, GHz display with MHz/sensor tooltips, and clear icon+text status</li>
+    <li>Reorganized Options / Settings into 8 collapsible sections with plain-English helper text, consistent alignment, side-by-side Quiet Hours, and remembered open/closed state during a session</li>
+    <li>Added 15 languages matching every available currency (English default; Settings and Language stay in English so you can always find your way back)</li>
+    <li>Fixed light-theme readability of Live Telemetry &amp; Results in Hardware Benchmark (iOS Glass, Frutiger Aero, Retro Default, Backrooms)</li>
+    <li>Deep performance and low-overhead optimization across Modern UI, sensors, Game Mode Overlay, Electricity, Dev Console, and background workers</li>
+    <li>Added Gemini Neon, Gemini Carbon, Gemini Helium, Gemini Hydrogen, and Gemini Antigravity to About the Software and website credits</li>
   </ul>
   <details><summary>Earlier: version 12.26.V74.3</summary>
   <h4>New</h4>
@@ -124,7 +127,7 @@
   <h2>Download APM</h2>
   <div class="downloads">
     <div><h3>New user</h3><p>For a PC that doesn’t have APM yet.</p><a class="btn" id="setup" href="https://github.com/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases/latest">Download installer</a><p class="facts" id="setup-count" hidden></p></div>
-    <div><h3>Existing user</h3><p>Version <span class="version">12.26.V79.4</span>. From V78 on, APM updates itself: open <b>Options → Check all updates</b>. The file below is only for older versions.</p><a class="btn" id="update" href="https://github.com/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases/latest">Download update</a><p class="facts" id="update-count" hidden></p></div>
+    <div><h3>Existing user</h3><p>Version <span class="version">12.26.V79.5</span>. From V78 on, APM updates itself: open <b>Options → Check all updates</b>. The file below is only for older versions.</p><a class="btn" id="update" href="https://github.com/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases/latest">Download update</a><p class="facts" id="update-count" hidden></p></div>
   </div>
 </section>
 
@@ -191,7 +194,7 @@
 </main>
 
 <footer class="wrap">
-  <p><b>Credits.</b> Created and owned by Allen Mejia. Project Manager: William Esguerra. Lead QA: Jheruwil Demetrio. Compiled with Anthropic’s Claude Sonnet 5.6 Extra, Claude Opus, and OpenAI’s GPT-6.</p>
+  <p><b>Credits.</b> Created and owned by Allen Mejia. Project Manager: William Esguerra. Lead QA: Jheruwil Demetrio. Compiled with Anthropic’s Claude Sonnet 5.6 Extra, Claude Opus, OpenAI’s GPT-6, and Google’s Gemini Neon, Gemini Carbon, Gemini Helium, Gemini Hydrogen, and Gemini Antigravity.</p>
   <p><b>Built with.</b> Windows PowerShell 5.1 (.NET Framework), LibreHardwareMonitor 0.9.6 (sensors) and PawnIO (temperature sensor driver), both in the offline setup; Intel PresentMon (FPS and frame-time tracking); RivaTuner Statistics Server (RTSS) for optional exclusive-fullscreen overlays; OpenCL and OpenGL (GPU stress tests and benchmarks). Ollama runs the AI, with Qwen 3.5 and Tencent Hunyuan (community package alibayram/hunyuan).</p>
 </footer>
 <script src="script.js"></script>
