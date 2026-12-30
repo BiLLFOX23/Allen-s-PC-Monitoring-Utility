@@ -33,7 +33,7 @@
     <a class="brand" href="#top" aria-label="APM Utility home">
       <img src="apm-logo.png" width="34" height="34" alt="">
       <span class="brand-name">APM Utility</span>
-      <span class="brand-ver version">12.26.V79.9</span>
+      <span class="brand-ver version">12.26.V79.10</span>
     </a>
 
     <nav class="nav-links" id="nav-menu" aria-label="Primary navigation">
@@ -341,24 +341,24 @@
           <div class="dl-top">
             <span class="step-pill gold-pill">New User</span>
             <h3>Install on a new PC</h3>
-            <p>Don't have APM installed yet? Download <code class="setup-name">APM_Utility_Setup_12_26_V79.9.bat</code>. It includes the offline sensor &amp; FPS packages and works without internet.</p>
+            <p>Don't have APM installed yet? Download <code class="setup-name">APM_Utility_Setup_12_26_V79.10.bat</code>. It includes the offline sensor &amp; FPS packages and works without internet.</p>
           </div>
           <div class="dl-note-box">
-            <p><strong>Tip:</strong> If your browser downloads a <code>.zip</code>, right-click and <b>Extract All</b> first, then run <code class="setup-name">APM_Utility_Setup_12_26_V79.9.bat</code>.</p>
+            <p><strong>Tip:</strong> If your browser downloads a <code>.zip</code>, right-click and <b>Extract All</b> first, then run <code class="setup-name">APM_Utility_Setup_12_26_V79.10.bat</code>.</p>
           </div>
           <div class="dl-footer">
             <a class="btn btn-full" id="setup" href="https://github.com/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases/latest">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span>Download installer</span>
             </a>
-            <p class="dl-count"><span class="setup-name">APM_Utility_Setup_12_26_V79.9.bat</span><span id="setup-count" hidden></span></p>
+            <p class="dl-count"><span class="setup-name">APM_Utility_Setup_12_26_V79.10.bat</span><span id="setup-count" hidden></span></p>
           </div>
         </article>
 
         <!-- Card 2: Existing User -->
         <article class="dl-card">
           <div class="dl-top">
-            <span class="step-pill">Existing User · <span class="version">12.26.V79.9</span></span>
+            <span class="step-pill">Existing User · <span class="version">12.26.V79.10</span></span>
             <h3>Update an existing copy</h3>
             <p>How you update depends on which version you currently have:</p>
           </div>
@@ -369,7 +369,7 @@
             </div>
             <div class="rule-item">
               <strong>Older than V78?</strong>
-              <span>Download <code class="update-name">APM_Update_12_26_V79_9.zip</code> below once (keep it zipped). After that, APM updates itself.</span>
+              <span>Download <code class="update-name">APM_Update_12_26_V79_10.zip</code> below once (keep it zipped). After that, APM updates itself.</span>
             </div>
           </div>
           <div class="dl-footer">
@@ -377,7 +377,7 @@
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span>Download update</span>
             </a>
-            <p class="dl-count"><span class="update-name">APM_Update_12_26_V79_9.zip</span><span id="update-count" hidden></span></p>
+            <p class="dl-count"><span class="update-name">APM_Update_12_26_V79_10.zip</span><span id="update-count" hidden></span></p>
           </div>
         </article>
       </div>
@@ -385,12 +385,12 @@
       <!-- LATEST UPDATE: automatically updated by script.js from GitHub Releases -->
       <div class="release-card" id="latest">
         <div class="release-head">
-          <h3>What’s new in version <span class="version">12.26.V79.9</span></h3>
+          <h3>What’s new in version <span class="version">12.26.V79.10</span></h3>
         </div>
         <ul id="notes" class="release-list">
-          <li>Fixed GMO (Game Mode Overlay) FPS reading to update in exact sync with the selected Sample Rate (0.1s to 2s) instead of being hardcoded to a 1.2s rolling window</li>
-          <li>Prevented Dev Console / Get-GameFpsNow calls from pruning frame history needed by longer GMO Sample Rates (e.g. 2s), and added a low-FPS fallback so short windows do not flicker to n/a</li>
-          <li>Made Sample Rate and setting changes refresh the active RTSS fullscreen overlay immediately instead of waiting for the next timer tick</li>
+          <li>Fixed GMO FPS oscillating between Base FPS and Frame Generation FPS (AMD AFMF / Intel XeSS-FG / FSR-FG / DLSS-FG) by anchoring the rolling window to PresentMon hardware TimeInMs instead of pipe arrival time and preserving Frame Generation in the low-FPS fallback</li>
+          <li>Fixed GMO FPS sample rate sync by adding an async on-demand ETW buffer flush (ControlTraceW) on the APM_GMM PresentMon session so fresh frames arrive at fast sample rates (0.1s–0.5s) instead of waiting up to 1s for ETW buffers to fill</li>
+          <li>Fixed Frame Generation FPS accuracy (~222 FPS vs ~206 FPS in AFMF) by deduplicating repeated PresentMon Application display-flip rows that share the same TimeInMs (also improves Game Recording FPS accuracy)</li>
         </ul>
 
         <details class="acc-item earlier-acc">
@@ -455,7 +455,7 @@
             <ol class="step-list">
               <li>Under <a href="#download">Download APM</a>, press <b>Download installer</b>.</li>
               <li>If the downloaded file is a <code>.zip</code>, right-click it and choose <b>Extract All</b>.</li>
-              <li>Open <b class="setup-name">APM_Utility_Setup_12_26_V79.9.bat</b>. Click <b>Yes</b> when Windows asks for administrator permission.</li>
+              <li>Open <b class="setup-name">APM_Utility_Setup_12_26_V79.10.bat</b>. Click <b>Yes</b> when Windows asks for administrator permission.</li>
               <li>Let setup finish, then launch <b>APM Utility</b>.</li>
             </ol>
           </div>
