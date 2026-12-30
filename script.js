@@ -191,6 +191,28 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape" && lightbox && !lightbox.hidden) closeLightbox();
 });
 
+// Single-source release filename helpers (mirrors Get-SetupFileName & Get-UpdateFileName in app\APM.ps1)
+const setupFileFromVersion = ver => {
+  const s = String(ver || "").trim();
+  const vAt = s.indexOf("V");
+  const tag = vAt > 0
+    ? s.slice(0, vAt).replace(/\./g, "_") + s.slice(vAt)
+    : s.replace(/\W/g, "_");
+  return `APM_Utility_Setup_${tag}.bat`;
+};
+const updateFileFromVersion = ver => `APM_Update_${String(ver || "").trim().replace(/\W/g, "_")}.zip`;
+
+const syncFileNamesFromVersion = ver => {
+  if (!ver) return;
+  const setupFile = setupFileFromVersion(ver);
+  const updateFile = updateFileFromVersion(ver);
+  document.querySelectorAll(".setup-name").forEach(el => { el.textContent = setupFile; });
+  document.querySelectorAll(".update-name").forEach(el => { el.textContent = updateFile; });
+};
+
+const initialVerEl = document.querySelector(".version");
+if (initialVerEl && initialVerEl.textContent) syncFileNamesFromVersion(initialVerEl.textContent);
+
 // Newest version, its list of changes, and download counts from GitHub Releases.
 fetch("https://api.github.com/repos/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases?per_page=100")
   .then(reply => reply.ok ? reply.json() : Promise.reject(reply.status))
@@ -199,7 +221,10 @@ fetch("https://api.github.com/repos/BiLLFOX23/Allen-s-PC-Monitoring-Utility/rele
       .sort((a, b) => b.published_at.localeCompare(a.published_at));
     const newest = published.find(r => r.assets.some(f => /^APM_Update/i.test(f.name)));
     if (newest) {
-      if (newest.name) document.querySelectorAll(".version").forEach(place => { place.textContent = newest.name; });
+      if (newest.name) {
+        document.querySelectorAll(".version").forEach(place => { place.textContent = newest.name; });
+        syncFileNamesFromVersion(newest.name);
+      }
       const lines = (newest.body || "").split(/\r?\n/).filter(line => /^\s*[-*] /.test(line));
       const notesEl = document.getElementById("notes");
       if (lines.length && notesEl) {
@@ -211,12 +236,18 @@ fetch("https://api.github.com/repos/BiLLFOX23/Allen-s-PC-Monitoring-Utility/rele
       }
     }
     const files = published.flatMap(r => r.assets);
-    for (const [id, pattern] of [["setup", /setup/i], ["update", /^APM_Update/i]]) {
+    for (const [id, pattern, nameSelector] of [
+      ["setup", /^APM_Utility_Setup|setup/i, ".setup-name"],
+      ["update", /^APM_Update/i, ".update-name"]
+    ]) {
       const matches = files.filter(f => pattern.test(f.name));
       if (!matches.length) continue;
       const total = matches.reduce((sum, f) => sum + f.download_count, 0);
       const btn = document.getElementById(id);
       if (btn) btn.href = matches[0].browser_download_url;
+      if (matches[0].name) {
+        document.querySelectorAll(nameSelector).forEach(el => { el.textContent = matches[0].name; });
+      }
       const label = document.getElementById(id + "-count");
       if (label) {
         label.textContent = total.toLocaleString("en") + (total === 1 ? " download" : " downloads");

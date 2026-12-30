@@ -33,7 +33,7 @@
     <a class="brand" href="#top" aria-label="APM Utility home">
       <img src="apm-logo.png" width="34" height="34" alt="">
       <span class="brand-name">APM Utility</span>
-      <span class="brand-ver version">12.26.V79.7</span>
+      <span class="brand-ver version">12.26.V79.8</span>
     </a>
 
     <nav class="nav-links" id="nav-menu" aria-label="Primary navigation">
@@ -341,13 +341,13 @@
           <div class="dl-top">
             <span class="step-pill gold-pill">New User</span>
             <h3>Install on a new PC</h3>
-            <p>Don't have APM installed yet? Download <code>APM_Utility_Setup</code>. It includes the offline sensor drivers and works without internet.</p>
+            <p>Don't have APM installed yet? Download <code class="setup-name">APM_Utility_Setup_12_26_V79.8.bat</code>. It includes the offline sensor &amp; FPS packages and works without internet.</p>
           </div>
           <div class="dl-note-box">
-            <p><strong>Tip:</strong> If your browser downloads a <code>.zip</code>, right-click and <b>Extract All</b> first, then run <code>APM_Utility_Setup</code>.</p>
+            <p><strong>Tip:</strong> If your browser downloads a <code>.zip</code>, right-click and <b>Extract All</b> first, then run <code class="setup-name">APM_Utility_Setup_12_26_V79.8.bat</code>.</p>
           </div>
           <div class="dl-footer">
-            <a class="btn btn-full" id="setup" href="https://github.com/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases/latest">Download installer (APM_Utility_Setup)</a>
+            <a class="btn btn-full" id="setup" href="https://github.com/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases/latest">Download installer (<span class="setup-name">APM_Utility_Setup_12_26_V79.8.bat</span>)</a>
             <p class="dl-count" id="setup-count" hidden></p>
           </div>
         </article>
@@ -355,7 +355,7 @@
         <!-- Card 2: Existing User -->
         <article class="dl-card">
           <div class="dl-top">
-            <span class="step-pill">Existing User · <span class="version">12.26.V79.7</span></span>
+            <span class="step-pill">Existing User · <span class="version">12.26.V79.8</span></span>
             <h3>Update an existing copy</h3>
             <p>How you update depends on which version you currently have:</p>
           </div>
@@ -366,11 +366,11 @@
             </div>
             <div class="rule-item">
               <strong>Older than V78?</strong>
-              <span>Download the <code>APM_Update</code> <code>.zip</code> below once (keep it zipped). After that, APM updates itself.</span>
+              <span>Download <code class="update-name">APM_Update_12_26_V79_8.zip</code> below once (keep it zipped). After that, APM updates itself.</span>
             </div>
           </div>
           <div class="dl-footer">
-            <a class="btn alt btn-full" id="update" href="https://github.com/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases/latest">Download update file (APM_Update)</a>
+            <a class="btn alt btn-full" id="update" href="https://github.com/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases/latest">Download update (<span class="update-name">APM_Update_12_26_V79_8.zip</span>)</a>
             <p class="dl-count" id="update-count" hidden></p>
           </div>
         </article>
@@ -379,12 +379,13 @@
       <!-- LATEST UPDATE: automatically updated by script.js from GitHub Releases -->
       <div class="release-card" id="latest">
         <div class="release-head">
-          <h3>What’s new in version <span class="version">12.26.V79.7</span></h3>
+          <h3>What’s new in version <span class="version">12.26.V79.8</span></h3>
         </div>
         <ul id="notes" class="release-list">
-          <li>Fixed the crash in Electricity → game report: picking a recorded session no longer shows “The property ‘Samples’ cannot be found on this object”, and the session curve now loads</li>
-          <li>Fixed the “Open Full FPS + Power Graph” button in the game power report, which did nothing; it now opens the full interactive graph of the selected session</li>
-          <li>Settings order is now: APM Utility version, General, Updates, AI models, Games, then the other sections</li>
+          <li>Fixed closing Hardware Benchmarks so closing or pressing Alt+F4 on it never closes, minimizes, or sends the main APM window behind other apps</li>
+          <li>Fixed Hardware Benchmarks live theme switching so changing themes (such as Default Retro to Frutiger Aero) updates the open benchmark window immediately</li>
+          <li>Bundled the complete offline sensor &amp; FPS package (LibreHardwareMonitor, PawnIO, and Intel PresentMon) directly in the repo and setup installer, with instant offline fallback, live setup progress, and automatic online upgrades to the newest versions when internet is available</li>
+          <li>Standardized versioned setup installer filenames (APM_Utility_Setup_12_26_V79.8.bat matching APM_Update_12_26_V79_8.zip) from a single version source across release scripts, app, docs, and website</li>
         </ul>
 
         <details class="acc-item earlier-acc">
@@ -449,7 +450,7 @@
             <ol class="step-list">
               <li>Under <a href="#download">Download APM</a>, press <b>Download installer</b>.</li>
               <li>If the downloaded file is a <code>.zip</code>, right-click it and choose <b>Extract All</b>.</li>
-              <li>Open <b>APM_Utility_Setup</b>. Click <b>Yes</b> when Windows asks for administrator permission.</li>
+              <li>Open <b class="setup-name">APM_Utility_Setup_12_26_V79.8.bat</b>. Click <b>Yes</b> when Windows asks for administrator permission.</li>
               <li>Let setup finish, then launch <b>APM Utility</b>.</li>
             </ol>
           </div>
