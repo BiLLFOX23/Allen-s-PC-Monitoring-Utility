@@ -250,7 +250,7 @@ fetch("https://api.github.com/repos/BiLLFOX23/Allen-s-PC-Monitoring-Utility/rele
       }
       const label = document.getElementById(id + "-count");
       if (label) {
-        label.textContent = total.toLocaleString("en") + (total === 1 ? " download" : " downloads");
+        label.textContent = " · " + total.toLocaleString("en") + (total === 1 ? " download" : " downloads");
         label.hidden = false;
       }
     }
