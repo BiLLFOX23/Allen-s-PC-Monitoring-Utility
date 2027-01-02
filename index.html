@@ -23,7 +23,7 @@
   } catch {}
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=1.27.V3.7">
+<link rel="stylesheet" href="style.css?v=1.27.V3.8">
 </head>
 <body>
 <noscript>
@@ -52,7 +52,7 @@
     <a class="brand" href="#top" aria-label="APM Utility home">
       <img src="apm-logo.png" width="34" height="34" alt="APM Utility logo">
       <span class="brand-name">APM Utility</span>
-      <span class="brand-ver version">1.27.V3.7</span>
+      <span class="brand-ver version">1.27.V3.8</span>
     </a>
 
     <nav class="nav-links" id="nav-menu" aria-label="Primary navigation">
@@ -378,7 +378,7 @@
         <!-- Card 2: Existing User -->
         <article class="dl-card">
           <div class="dl-top">
-            <span class="step-pill">Existing User · <span class="version">1.27.V3.7</span></span>
+            <span class="step-pill">Existing User · <span class="version">1.27.V3.8</span></span>
             <h3>Update an existing copy</h3>
             <p>How you update depends on which version you currently have (every update asks you to confirm the Legal policies before installing):</p>
           </div>
@@ -405,13 +405,12 @@
       <!-- LATEST UPDATE: automatically updated by script.js from GitHub Releases (when functional GitHub check is allowed) -->
       <div class="release-card" id="latest">
         <div class="release-head">
-          <h3>What’s new in version <span class="version">1.27.V3.7</span></h3>
+          <h3>What’s new in version <span class="version">1.27.V3.8</span></h3>
         </div>
         <ul id="notes" class="release-list">
-          <li>Introduced <strong>CurveForge, A PBO Tuner</strong> (native C# AMD Ryzen SMU Curve Optimizer &amp; PPT/TDC/EDC over signed PawnIO, replacing third-party PBO2 Tuner completely)</li>
-          <li>Fixed Triple T Benchmark (1080p/1440p/4K/8K) erroneous FPS readings (10,000 FPS spikes) using dual OpenCL command queues</li>
-          <li>Added OC Conflict Policy dropdown (Default / Ignore the Conflict / Close All Applications with Conflict) enforced on both immediate Apply and Windows Startup</li>
-          <li>Redesigned RAM Stress Test and the 5-Policy Legal Agreement dialog to match all 12 APM themes, moved &quot;Turn ON Anti-Cheat Safe Mode&quot; before EZ Mode on Dashboard, and gave LEA her sweet purring/meowing cat persona with &quot;LEA:&quot; chat labels</li>
+          <li>Fixed <strong>CurveForge, A PBO Tuner</strong> reporting &quot;applied 0/8 cores&quot; on AMD Ryzen Vermeer/Zen 3 CPUs by routing Curve Optimizer (0x35/0x36/0x48) to the MP1 SMU mailbox over signed PawnIO with live silicon readback verification</li>
+          <li>Fixed closing the new themed RAM Stress &amp; Stability Test window crashing APM Utility</li>
+          <li>Top-aligned GPU and CPU cards inside OC (Experimental) so expanding CurveForge keeps the layout clean</li>
         </ul>
 
         <details class="acc-item earlier-acc">
@@ -702,6 +701,6 @@
   </figure>
 </dialog>
 
-<script src="script.js?v=1.27.V3.7"></script>
+<script src="script.js?v=1.27.V3.8"></script>
 </body>
 </html>
