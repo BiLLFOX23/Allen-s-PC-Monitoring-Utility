@@ -145,16 +145,14 @@ const syncHelpHash = () => {
 window.addEventListener("hashchange", syncHelpHash);
 syncHelpHash();
 
-// Lightbox modal for enlarging screenshots (click outside or press Esc to close)
+// Lightbox modal for enlarging screenshots (native <dialog> with Esc & click-outside light dismiss)
 const lightbox = document.getElementById("lightbox");
 const lightboxImg = document.getElementById("lightbox-img");
 const lightboxCaption = document.getElementById("lightbox-caption");
 const lightboxClose = document.getElementById("lightbox-close");
-let lastTrigger = null;
 
 const openLightbox = (src, caption, trigger) => {
   if (!lightbox || !lightboxImg) return;
-  lastTrigger = trigger || null;
   const innerImg = trigger ? trigger.querySelector("img") : null;
   const resolved = (innerImg && innerImg.currentSrc) ? innerImg.currentSrc : src;
   lightboxImg.onerror = () => {
@@ -165,31 +163,31 @@ const openLightbox = (src, caption, trigger) => {
   lightboxImg.src = resolved;
   lightboxImg.alt = caption || "Screenshot preview";
   if (lightboxCaption) lightboxCaption.textContent = caption || "";
-  lightbox.hidden = false;
-  document.body.style.overflow = "hidden";
-  if (lightboxClose) lightboxClose.focus();
+  if (!lightbox.open) lightbox.showModal();
 };
 
 const closeLightbox = () => {
-  if (!lightbox || lightbox.hidden) return;
-  lightbox.hidden = true;
-  if (lightboxImg) lightboxImg.src = "";
-  document.body.style.overflow = "";
-  if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
+  if (!lightbox || !lightbox.open) return;
+  lightbox.close();
 };
+
+if (lightbox) {
+  lightbox.addEventListener("close", () => {
+    lightbox.returnValue = "";
+    if (lightboxImg) lightboxImg.src = "";
+  });
+  // Fallback for browsers where <dialog closedby="any"> is not yet supported (e.g. Safari)
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    lightbox.addEventListener("click", e => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+}
 
 document.querySelectorAll("[data-zoom]").forEach(btn => {
   btn.addEventListener("click", () => openLightbox(btn.dataset.zoom, btn.dataset.caption, btn));
 });
 if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
-if (lightbox) {
-  lightbox.addEventListener("click", e => {
-    if (e.target === lightbox) closeLightbox();
-  });
-}
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && lightbox && !lightbox.hidden) closeLightbox();
-});
 
 // Single-source release filename helpers (mirrors Get-SetupFileName & Get-UpdateFileName in app\APM.ps1)
 const setupFileFromVersion = ver => {
@@ -213,46 +211,152 @@ const syncFileNamesFromVersion = ver => {
 const initialVerEl = document.querySelector(".version");
 if (initialVerEl && initialVerEl.textContent) syncFileNamesFromVersion(initialVerEl.textContent);
 
-// Newest version, its list of changes, and download counts from GitHub Releases.
-fetch("https://api.github.com/repos/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases?per_page=100")
-  .then(reply => reply.ok ? reply.json() : Promise.reject(reply.status))
-  .then(releases => {
-    const published = releases.filter(r => !r.draft && !r.prerelease)
-      .sort((a, b) => b.published_at.localeCompare(a.published_at));
-    const newest = published.find(r => r.assets.some(f => /^APM_Update/i.test(f.name)));
-    if (newest) {
-      if (newest.name) {
-        document.querySelectorAll(".version").forEach(place => { place.textContent = newest.name; });
-        syncFileNamesFromVersion(newest.name);
+// Newest version, its list of changes, and download counts from GitHub Releases (runs ONLY when functional GitHub API consent is granted).
+let releasesLoaded = false;
+const loadGitHubReleases = () => {
+  if (releasesLoaded) return;
+  releasesLoaded = true;
+  fetch("https://api.github.com/repos/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases?per_page=100")
+    .then(reply => reply.ok ? reply.json() : Promise.reject(reply.status))
+    .then(releases => {
+      const published = releases.filter(r => !r.draft && !r.prerelease)
+        .sort((a, b) => b.published_at.localeCompare(a.published_at));
+      const newest = published.find(r => r.assets.some(f => /^APM_Update/i.test(f.name)));
+      if (newest) {
+        if (newest.name) {
+          document.querySelectorAll(".version").forEach(place => { place.textContent = newest.name; });
+          syncFileNamesFromVersion(newest.name);
+        }
+        const lines = (newest.body || "").split(/\r?\n/).filter(line => /^\s*[-*] /.test(line));
+        const notesEl = document.getElementById("notes");
+        if (lines.length && notesEl) {
+          notesEl.replaceChildren(...lines.map(line => {
+            const item = document.createElement("li");
+            item.textContent = line.replace(/^\s*[-*] /, "");
+            return item;
+          }));
+        }
       }
-      const lines = (newest.body || "").split(/\r?\n/).filter(line => /^\s*[-*] /.test(line));
-      const notesEl = document.getElementById("notes");
-      if (lines.length && notesEl) {
-        notesEl.replaceChildren(...lines.map(line => {
-          const item = document.createElement("li");
-          item.textContent = line.replace(/^\s*[-*] /, "");
-          return item;
-        }));
+      const files = published.flatMap(r => r.assets);
+      for (const [id, pattern, nameSelector] of [
+        ["setup", /^APM_Utility_Setup|setup/i, ".setup-name"],
+        ["update", /^APM_Update/i, ".update-name"]
+      ]) {
+        const matches = files.filter(f => pattern.test(f.name));
+        if (!matches.length) continue;
+        const total = matches.reduce((sum, f) => sum + f.download_count, 0);
+        const btn = document.getElementById(id);
+        if (btn) btn.href = matches[0].browser_download_url;
+        if (matches[0].name) {
+          document.querySelectorAll(nameSelector).forEach(el => { el.textContent = matches[0].name; });
+        }
+        const label = document.getElementById(id + "-count");
+        if (label) {
+          label.textContent = " · " + total.toLocaleString("en") + (total === 1 ? " download" : " downloads");
+          label.hidden = false;
+        }
       }
+    })
+    .catch(() => {});
+};
+
+// Mandatory 21+ Age Gate + Cookie & Local Storage Banner with Essential-Only Opt-Out
+const ageGate = document.getElementById("age-gate");
+const ageLegalCheck = document.getElementById("age-legal-check");
+const ageConfirm = document.getElementById("age-confirm");
+const ageUnder = document.getElementById("age-under");
+const ageBlocked = document.getElementById("age-blocked");
+const siteShell = document.getElementById("site-shell");
+const cookieBanner = document.getElementById("cookie-banner");
+const cookieAccept = document.getElementById("cookie-accept");
+const cookieEssential = document.getElementById("cookie-essential");
+const consentStatus = document.getElementById("consent-status");
+const openCookieSettings = document.getElementById("open-cookie-settings");
+
+const readStore = key => {
+  try { return localStorage.getItem(key); } catch { return null; }
+};
+const writeStore = (key, val) => {
+  try { localStorage.setItem(key, val); } catch {}
+};
+
+const syncCookieBannerState = () => {
+  const choice = readStore("apm-cookie-consent");
+  if (consentStatus) {
+    consentStatus.textContent = choice === "all"
+      ? "Functional GitHub Release Info Allowed"
+      : (choice === "essential" ? "Essential Only (Opted Out of GitHub API)" : "Essential Only (Pending choice)");
+  }
+  if (choice === "all") {
+    if (cookieBanner) cookieBanner.hidden = true;
+    document.documentElement.style.scrollPaddingBottom = "";
+    loadGitHubReleases();
+  } else if (choice === "essential") {
+    if (cookieBanner) cookieBanner.hidden = true;
+    document.documentElement.style.scrollPaddingBottom = "";
+  } else if (readStore("apm-age-21") === "verified") {
+    if (cookieBanner) cookieBanner.hidden = false;
+    document.documentElement.style.scrollPaddingBottom = "120px";
+  }
+};
+
+const lockUnder21 = () => {
+  try { sessionStorage.setItem("apm-under-21", "blocked"); } catch {}
+  try { localStorage.removeItem("apm-age-21"); } catch {}
+  if (ageGate && ageGate.open) ageGate.close();
+  if (cookieBanner) cookieBanner.hidden = true;
+  if (siteShell) siteShell.hidden = true;
+  if (ageBlocked) ageBlocked.hidden = false;
+};
+
+if (ageGate) {
+  // Prevent Esc from bypassing the 21+ age gate where closedby="none" is unsupported
+  ageGate.addEventListener("cancel", e => e.preventDefault());
+}
+if (ageLegalCheck && ageConfirm) {
+  ageLegalCheck.addEventListener("change", () => {
+    ageConfirm.disabled = !ageLegalCheck.checked;
+  });
+}
+if (ageUnder) {
+  ageUnder.addEventListener("click", lockUnder21);
+}
+if (ageConfirm) {
+  ageConfirm.addEventListener("click", () => {
+    if (ageLegalCheck && !ageLegalCheck.checked) return;
+    writeStore("apm-age-21", "verified");
+    if (ageGate && ageGate.open) ageGate.close();
+    syncCookieBannerState();
+  });
+}
+if (cookieAccept) {
+  cookieAccept.addEventListener("click", () => {
+    writeStore("apm-cookie-consent", "all");
+    syncCookieBannerState();
+  });
+}
+if (cookieEssential) {
+  cookieEssential.addEventListener("click", () => {
+    writeStore("apm-cookie-consent", "essential");
+    syncCookieBannerState();
+  });
+}
+if (openCookieSettings) {
+  openCookieSettings.addEventListener("click", () => {
+    if (cookieBanner) {
+      cookieBanner.hidden = false;
+      document.documentElement.style.scrollPaddingBottom = "120px";
+      if (cookieEssential) cookieEssential.focus();
     }
-    const files = published.flatMap(r => r.assets);
-    for (const [id, pattern, nameSelector] of [
-      ["setup", /^APM_Utility_Setup|setup/i, ".setup-name"],
-      ["update", /^APM_Update/i, ".update-name"]
-    ]) {
-      const matches = files.filter(f => pattern.test(f.name));
-      if (!matches.length) continue;
-      const total = matches.reduce((sum, f) => sum + f.download_count, 0);
-      const btn = document.getElementById(id);
-      if (btn) btn.href = matches[0].browser_download_url;
-      if (matches[0].name) {
-        document.querySelectorAll(nameSelector).forEach(el => { el.textContent = matches[0].name; });
-      }
-      const label = document.getElementById(id + "-count");
-      if (label) {
-        label.textContent = " · " + total.toLocaleString("en") + (total === 1 ? " download" : " downloads");
-        label.hidden = false;
-      }
-    }
-  })
-  .catch(() => {});
+  });
+}
+
+let blockedSession = false;
+try { blockedSession = sessionStorage.getItem("apm-under-21") === "blocked"; } catch {}
+if (blockedSession) {
+  lockUnder21();
+} else if (readStore("apm-age-21") === "verified") {
+  syncCookieBannerState();
+} else if (ageGate && typeof ageGate.showModal === "function") {
+  ageGate.showModal();
+}
