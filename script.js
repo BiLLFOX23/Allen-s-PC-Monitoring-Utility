@@ -216,7 +216,7 @@ let releasesLoaded = false;
 const loadGitHubReleases = () => {
   if (releasesLoaded) return;
   releasesLoaded = true;
-  fetch("https://api.github.com/repos/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases?per_page=100")
+  fetch("https://api.github.com/repos/BiLLFOX23/Allen-s-PC-Monitoring-Utility/releases?per_page=100", { cache: "no-store" })
     .then(reply => reply.ok ? reply.json() : Promise.reject(reply.status))
     .then(releases => {
       const published = releases.filter(r => !r.draft && !r.prerelease)
