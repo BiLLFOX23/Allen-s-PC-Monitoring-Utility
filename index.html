@@ -23,7 +23,7 @@
   } catch {}
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=1.27.V3.4">
+<link rel="stylesheet" href="style.css?v=1.27.V3.5">
 </head>
 <body>
 <noscript>
@@ -52,7 +52,7 @@
     <a class="brand" href="#top" aria-label="APM Utility home">
       <img src="apm-logo.png" width="34" height="34" alt="APM Utility logo">
       <span class="brand-name">APM Utility</span>
-      <span class="brand-ver version">1.27.V3.4</span>
+      <span class="brand-ver version">1.27.V3.5</span>
     </a>
 
     <nav class="nav-links" id="nav-menu" aria-label="Primary navigation">
@@ -378,7 +378,7 @@
         <!-- Card 2: Existing User -->
         <article class="dl-card">
           <div class="dl-top">
-            <span class="step-pill">Existing User · <span class="version">1.27.V3.4</span></span>
+            <span class="step-pill">Existing User · <span class="version">1.27.V3.5</span></span>
             <h3>Update an existing copy</h3>
             <p>How you update depends on which version you currently have (every update asks you to confirm the Legal policies before installing):</p>
           </div>
@@ -405,12 +405,12 @@
       <!-- LATEST UPDATE: automatically updated by script.js from GitHub Releases (when functional GitHub check is allowed) -->
       <div class="release-card" id="latest">
         <div class="release-head">
-          <h3>What’s new in version <span class="version">1.27.V3.4</span></h3>
+          <h3>What’s new in version <span class="version">1.27.V3.5</span></h3>
         </div>
         <ul id="notes" class="release-list">
-          <li>Built a real native multi-vendor GPU Overclocking engine inside OC (Experimental): NVIDIA via NVML + NVAPI, AMD Radeon via ADL2 Overdrive 8 + ADLX with live verified hardware read-back &amp; stock reset, and Intel Arc via IGCL (ControlLib.dll)</li>
-          <li>Renamed the OC button and window header to &ldquo;OC (Experimental)&rdquo; across Modern, Retro, Classic, and Search</li>
-          <li>Updated the Before OC vs After OC Benchmark Suite to launch the live 1080p Cute &amp; Furry Dancing Cat GPU benchmark viewport (with live FPS/temp/power HUD) right after the CPU benchmark</li>
+          <li>Expanded AMD PBO2 Tuner Curve Optimizer range from -30..0 to -50..+50 (slider, per-core boxes, validation, and CLI apply)</li>
+          <li>Fixed the Before OC / After OC benchmark suite failing to launch the 1080p Cute &amp; Furry Dancing Cat GPU Benchmark right after the CPU Benchmark</li>
+          <li>Fixed overflowing numbers leaking outside the Live Math Engine panel in the CPU Benchmark visualizer by splitting the header across two clipped lines with ellipsis trimming</li>
         </ul>
 
         <details class="acc-item earlier-acc">
@@ -701,6 +701,6 @@
   </figure>
 </dialog>
 
-<script src="script.js?v=1.27.V3.4"></script>
+<script src="script.js?v=1.27.V3.5"></script>
 </body>
 </html>
