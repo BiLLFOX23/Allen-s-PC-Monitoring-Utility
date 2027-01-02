@@ -23,7 +23,7 @@
   } catch {}
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=1.27.V2">
+<link rel="stylesheet" href="style.css?v=1.27.V2.1">
 </head>
 <body>
 <noscript>
@@ -52,7 +52,7 @@
     <a class="brand" href="#top" aria-label="APM Utility home">
       <img src="apm-logo.png" width="34" height="34" alt="APM Utility logo">
       <span class="brand-name">APM Utility</span>
-      <span class="brand-ver version">1.27.V2</span>
+      <span class="brand-ver version">1.27.V2.1</span>
     </a>
 
     <nav class="nav-links" id="nav-menu" aria-label="Primary navigation">
@@ -378,7 +378,7 @@
         <!-- Card 2: Existing User -->
         <article class="dl-card">
           <div class="dl-top">
-            <span class="step-pill">Existing User · <span class="version">1.27.V2</span></span>
+            <span class="step-pill">Existing User · <span class="version">1.27.V2.1</span></span>
             <h3>Update an existing copy</h3>
             <p>How you update depends on which version you currently have (every update asks you to confirm the Legal policies before installing):</p>
           </div>
@@ -405,13 +405,13 @@
       <!-- LATEST UPDATE: automatically updated by script.js from GitHub Releases (when functional GitHub check is allowed) -->
       <div class="release-card" id="latest">
         <div class="release-head">
-          <h3>What’s new in version <span class="version">1.27.V2</span></h3>
+          <h3>What’s new in version <span class="version">1.27.V2.1</span></h3>
         </div>
         <ul id="notes" class="release-list">
-          <li>Anti-Cheat Compliance tab &amp; Anti-Cheat Safe Mode: pauses GMO overlay, RTSS output, and driver-based sensor polling, shows PawnIO kernel driver status (with Stop PawnIO button + restart guidance), removes PROCESS_VM_READ from App Usage, and documents compatibility across 12 major anti-cheats</li>
-          <li>PSU Model &amp; Official 80 PLUS Efficiency Curves (Generic/Unrated through 80 PLUS Ruby) + Complete Electricity Report with live DC breakdown, PSU load %, estimated efficiency %, wall power, power loss, and Copy/Save full report</li>
-          <li>Internet Data &amp; Mbps Monitoring: live Download/Upload Mbps in GMO overlay, dedicated Internet tab/window with session, daily, 7-day, and 30-day MB/GB usage history</li>
-          <li>Fixed 0 W CPU/GPU power readings (nvidia-smi fallback + &ldquo;Not supported&rdquo;), locked Legal Agreement after consent, fixed sudden shutdown ghost game recordings, added Game Graph zoom % &amp; time range + Reset Zoom, rewrote USB Latency Analyzer V2, unified Installation Simulation with real setup steps, improved low-end PC compatibility, and renamed AI Assistant to LEA (Live Eye Assistant)</li>
+          <li>Glowing Anti-Cheat Safe Mode indicator on both the Anti-Cheat page (glowing ON/OFF toggle button + status pill) and the Dashboard (clickable glowing banner whenever Safe Mode is active)</li>
+          <li>Fixed PawnIO &amp; sensor reconnection: turning Anti-Cheat Safe Mode OFF or clicking &ldquo;Refresh &amp; Reconnect Sensors&rdquo; automatically restarts PawnIO and re-opens hardware sensors with no app restart needed</li>
+          <li>Redesigned Anti-Cheat Compliance page UI/UX with a modern Hero Status Card, 2-column Safety Pillars grid, color-coded Risk badges (LOW / MEDIUM / STRICT) for all 12 anti-cheats, and cleaner code-signing notes</li>
+          <li>Added CPU Test, GPU Test, RAM Test, and Stop All Tests buttons directly beside Dev Console on the Modern and Retro Dashboards</li>
         </ul>
 
         <details class="acc-item earlier-acc">
@@ -702,6 +702,6 @@
   </figure>
 </dialog>
 
-<script src="script.js?v=1.27.V2"></script>
+<script src="script.js?v=1.27.V2.1"></script>
 </body>
 </html>
