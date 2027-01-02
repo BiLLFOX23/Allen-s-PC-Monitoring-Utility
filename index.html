@@ -23,7 +23,7 @@
   } catch {}
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=1.27.V3.2">
+<link rel="stylesheet" href="style.css?v=1.27.V3.3">
 </head>
 <body>
 <noscript>
@@ -52,7 +52,7 @@
     <a class="brand" href="#top" aria-label="APM Utility home">
       <img src="apm-logo.png" width="34" height="34" alt="APM Utility logo">
       <span class="brand-name">APM Utility</span>
-      <span class="brand-ver version">1.27.V3.2</span>
+      <span class="brand-ver version">1.27.V3.3</span>
     </a>
 
     <nav class="nav-links" id="nav-menu" aria-label="Primary navigation">
@@ -378,7 +378,7 @@
         <!-- Card 2: Existing User -->
         <article class="dl-card">
           <div class="dl-top">
-            <span class="step-pill">Existing User · <span class="version">1.27.V3.2</span></span>
+            <span class="step-pill">Existing User · <span class="version">1.27.V3.3</span></span>
             <h3>Update an existing copy</h3>
             <p>How you update depends on which version you currently have (every update asks you to confirm the Legal policies before installing):</p>
           </div>
@@ -405,13 +405,11 @@
       <!-- LATEST UPDATE: automatically updated by script.js from GitHub Releases (when functional GitHub check is allowed) -->
       <div class="release-card" id="latest">
         <div class="release-head">
-          <h3>What’s new in version <span class="version">1.27.V3.2</span></h3>
+          <h3>What’s new in version <span class="version">1.27.V3.3</span></h3>
         </div>
         <ul id="notes" class="release-list">
-          <li>Fixed the Internet Page going empty after updates or theme switching by preserving Internet, Anti-Cheat, and Dashboard state across pre-warmed theme screens</li>
-          <li>New Anti-Cheat Presets selector right beside &ldquo;Turn ON Anti-Cheat Safe Mode&rdquo; (Default + 12 anti-cheats) that selectively pauses only LHM Sensors, GMO, RTSS, or PresentMon per anti-cheat, updated Riot Vanguard risk to LOW, and fixed all Anti-Cheat page colors across every light and dark theme</li>
-          <li>Complete theme-matched Eye-Candy Overclocking (OC) Window matching all 12 APM themes (Candy Glass, Frutiger Aero, Neobrutalism, Bauhaus, Retro Futurism, Backrooms, Atompunk, Brutalist, Cassette Futurism, Retro Classic, Modern, and Classic) with custom themed sliders &amp; live CPU/GPU telemetry pills</li>
-          <li>Restricted CPUs (e.g. Ryzen 7 5700X3D/5800X3D, non-K Intel, A-series boards) now lock &amp; grey out all CPU tuning controls (unclickable) while keeping GPU Overclocking active</li>
+          <li>New Before OC vs After OC Automated CPU &rarr; GPU Benchmark &amp; Telemetry Comparison inside the OC window: runs CPU then GPU benchmark automatically, captures complete CPU &amp; GPU telemetry (scores, Avg/1% Low FPS, temps, hotspot, clocks, power), and shows green/red Before vs After deltas</li>
+          <li>New opt-in AMD PBO2 Tuner integration inside the OC window (checkbox-revealed, safe even on locked AMD X3D CPUs like Ryzen 7 5700X3D/5800X3D): All-Core or Per-Core Curve Optimizer (-30 to 0), optional PPT/TDC/EDC limits, one-click Reset to 0, and automatic Emergency Reverse reset</li>
         </ul>
 
         <details class="acc-item earlier-acc">
@@ -702,6 +700,6 @@
   </figure>
 </dialog>
 
-<script src="script.js?v=1.27.V3.2"></script>
+<script src="script.js?v=1.27.V3.3"></script>
 </body>
 </html>
