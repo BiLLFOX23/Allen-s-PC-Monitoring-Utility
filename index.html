@@ -23,7 +23,7 @@
   } catch {}
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=1.27.V3">
+<link rel="stylesheet" href="style.css?v=1.27.V3.1">
 </head>
 <body>
 <noscript>
@@ -52,7 +52,7 @@
     <a class="brand" href="#top" aria-label="APM Utility home">
       <img src="apm-logo.png" width="34" height="34" alt="APM Utility logo">
       <span class="brand-name">APM Utility</span>
-      <span class="brand-ver version">1.27.V3</span>
+      <span class="brand-ver version">1.27.V3.1</span>
     </a>
 
     <nav class="nav-links" id="nav-menu" aria-label="Primary navigation">
@@ -378,7 +378,7 @@
         <!-- Card 2: Existing User -->
         <article class="dl-card">
           <div class="dl-top">
-            <span class="step-pill">Existing User · <span class="version">1.27.V3</span></span>
+            <span class="step-pill">Existing User · <span class="version">1.27.V3.1</span></span>
             <h3>Update an existing copy</h3>
             <p>How you update depends on which version you currently have (every update asks you to confirm the Legal policies before installing):</p>
           </div>
@@ -405,13 +405,12 @@
       <!-- LATEST UPDATE: automatically updated by script.js from GitHub Releases (when functional GitHub check is allowed) -->
       <div class="release-card" id="latest">
         <div class="release-head">
-          <h3>What’s new in version <span class="version">1.27.V3</span></h3>
+          <h3>What’s new in version <span class="version">1.27.V3.1</span></h3>
         </div>
         <ul id="notes" class="release-list">
-          <li>New Overclocking &amp; Temperature Tuner window (OC button right beside Dev Console on Modern &amp; Retro Dashboards, and right above GMO in Classic) with Emergency Reverse reset-to-stock button and automatic crash recovery on unexpected reboot (Event ID 41 &amp; pending flag)</li>
-          <li>GPU Overclocking via official signed vendor APIs (NVIDIA nvidia-smi/NVAPI &amp; AMD ADL): Power Limit % strictly capped at +15% max, Core &amp; Memory Clock offsets, Fan Speed % with Auto mode, and VBIOS voltage lock awareness</li>
-          <li>CPU Eligibility Guard (checks AMD/Intel CPU SKU, Motherboard, BIOS, and Chipset), CPU Turbo Boost Mode &amp; Max State tuner, and live Temperature Tuner that automatically throttles when heat exceeds your threshold</li>
-          <li>One-Click Safe Presets (Quiet, Stock, Balanced +5%, Max Safe +15%), Quick 60-Second Stability Check with auto Emergency Reverse, and optional crash-safe Windows Startup Auto-Apply without opening APM</li>
+          <li>Complete WPF UI/UX redesign of the Overclocking &amp; Temperature Tuner window (fixes all overlapping labels/boxes, adds smooth interactive sliders with live readouts, rounded dark cards, and crisp typography)</li>
+          <li>New OC Conflict Scanner for CPU &amp; GPU: scans running processes, services, and installed tools (MSI Afterburner, PBO2 Tuner, AMD Ryzen Master, Intel XTU, ThrottleStop, EVGA Precision, ASUS GPU Tweak, Gigabyte Control Center, FanControl, Armoury Crate, MSI Center, etc.) and protects Apply with one-click Close Conflicting Apps or manual override</li>
+          <li>Fixed motherboard chipset detection for micro-ATX/ITX board names (e.g. Gigabyte B550M DS3H now cleanly displays Chipset: B550)</li>
         </ul>
 
         <details class="acc-item earlier-acc">
@@ -702,6 +701,6 @@
   </figure>
 </dialog>
 
-<script src="script.js?v=1.27.V3"></script>
+<script src="script.js?v=1.27.V3.1"></script>
 </body>
 </html>
