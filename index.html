@@ -23,7 +23,7 @@
   } catch {}
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=1.27.V3.1">
+<link rel="stylesheet" href="style.css?v=1.27.V3.2">
 </head>
 <body>
 <noscript>
@@ -52,7 +52,7 @@
     <a class="brand" href="#top" aria-label="APM Utility home">
       <img src="apm-logo.png" width="34" height="34" alt="APM Utility logo">
       <span class="brand-name">APM Utility</span>
-      <span class="brand-ver version">1.27.V3.1</span>
+      <span class="brand-ver version">1.27.V3.2</span>
     </a>
 
     <nav class="nav-links" id="nav-menu" aria-label="Primary navigation">
@@ -378,7 +378,7 @@
         <!-- Card 2: Existing User -->
         <article class="dl-card">
           <div class="dl-top">
-            <span class="step-pill">Existing User · <span class="version">1.27.V3.1</span></span>
+            <span class="step-pill">Existing User · <span class="version">1.27.V3.2</span></span>
             <h3>Update an existing copy</h3>
             <p>How you update depends on which version you currently have (every update asks you to confirm the Legal policies before installing):</p>
           </div>
@@ -405,12 +405,13 @@
       <!-- LATEST UPDATE: automatically updated by script.js from GitHub Releases (when functional GitHub check is allowed) -->
       <div class="release-card" id="latest">
         <div class="release-head">
-          <h3>What’s new in version <span class="version">1.27.V3.1</span></h3>
+          <h3>What’s new in version <span class="version">1.27.V3.2</span></h3>
         </div>
         <ul id="notes" class="release-list">
-          <li>Complete WPF UI/UX redesign of the Overclocking &amp; Temperature Tuner window (fixes all overlapping labels/boxes, adds smooth interactive sliders with live readouts, rounded dark cards, and crisp typography)</li>
-          <li>New OC Conflict Scanner for CPU &amp; GPU: scans running processes, services, and installed tools (MSI Afterburner, PBO2 Tuner, AMD Ryzen Master, Intel XTU, ThrottleStop, EVGA Precision, ASUS GPU Tweak, Gigabyte Control Center, FanControl, Armoury Crate, MSI Center, etc.) and protects Apply with one-click Close Conflicting Apps or manual override</li>
-          <li>Fixed motherboard chipset detection for micro-ATX/ITX board names (e.g. Gigabyte B550M DS3H now cleanly displays Chipset: B550)</li>
+          <li>Fixed the Internet Page going empty after updates or theme switching by preserving Internet, Anti-Cheat, and Dashboard state across pre-warmed theme screens</li>
+          <li>New Anti-Cheat Presets selector right beside &ldquo;Turn ON Anti-Cheat Safe Mode&rdquo; (Default + 12 anti-cheats) that selectively pauses only LHM Sensors, GMO, RTSS, or PresentMon per anti-cheat, updated Riot Vanguard risk to LOW, and fixed all Anti-Cheat page colors across every light and dark theme</li>
+          <li>Complete theme-matched Eye-Candy Overclocking (OC) Window matching all 12 APM themes (Candy Glass, Frutiger Aero, Neobrutalism, Bauhaus, Retro Futurism, Backrooms, Atompunk, Brutalist, Cassette Futurism, Retro Classic, Modern, and Classic) with custom themed sliders &amp; live CPU/GPU telemetry pills</li>
+          <li>Restricted CPUs (e.g. Ryzen 7 5700X3D/5800X3D, non-K Intel, A-series boards) now lock &amp; grey out all CPU tuning controls (unclickable) while keeping GPU Overclocking active</li>
         </ul>
 
         <details class="acc-item earlier-acc">
@@ -701,6 +702,6 @@
   </figure>
 </dialog>
 
-<script src="script.js?v=1.27.V3.1"></script>
+<script src="script.js?v=1.27.V3.2"></script>
 </body>
 </html>
