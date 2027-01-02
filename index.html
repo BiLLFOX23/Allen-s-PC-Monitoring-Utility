@@ -23,7 +23,7 @@
   } catch {}
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=1.27.V3.5">
+<link rel="stylesheet" href="style.css?v=1.27.V3.6">
 </head>
 <body>
 <noscript>
@@ -52,7 +52,7 @@
     <a class="brand" href="#top" aria-label="APM Utility home">
       <img src="apm-logo.png" width="34" height="34" alt="APM Utility logo">
       <span class="brand-name">APM Utility</span>
-      <span class="brand-ver version">1.27.V3.5</span>
+      <span class="brand-ver version">1.27.V3.6</span>
     </a>
 
     <nav class="nav-links" id="nav-menu" aria-label="Primary navigation">
@@ -378,7 +378,7 @@
         <!-- Card 2: Existing User -->
         <article class="dl-card">
           <div class="dl-top">
-            <span class="step-pill">Existing User · <span class="version">1.27.V3.5</span></span>
+            <span class="step-pill">Existing User · <span class="version">1.27.V3.6</span></span>
             <h3>Update an existing copy</h3>
             <p>How you update depends on which version you currently have (every update asks you to confirm the Legal policies before installing):</p>
           </div>
@@ -405,12 +405,12 @@
       <!-- LATEST UPDATE: automatically updated by script.js from GitHub Releases (when functional GitHub check is allowed) -->
       <div class="release-card" id="latest">
         <div class="release-head">
-          <h3>What’s new in version <span class="version">1.27.V3.5</span></h3>
+          <h3>What’s new in version <span class="version">1.27.V3.6</span></h3>
         </div>
         <ul id="notes" class="release-list">
-          <li>Expanded AMD PBO2 Tuner Curve Optimizer range from -30..0 to -50..+50 (slider, per-core boxes, validation, and CLI apply)</li>
-          <li>Fixed the Before OC / After OC benchmark suite failing to launch the 1080p Cute &amp; Furry Dancing Cat GPU Benchmark right after the CPU Benchmark</li>
-          <li>Fixed overflowing numbers leaking outside the Live Math Engine panel in the CPU Benchmark visualizer by splitting the header across two clipped lines with ellipsis trimming</li>
+          <li>Rebuilt the 1080p, 1440p, 4K &amp; 8K Cute &amp; Furry Dancing Cat GPU Benchmark OpenCL shader &amp; max-power async pipeline — boosting 1080p FPS ~6× on high-end GPUs at maximum GPU power draw with PassMark G3D recalibration and clear Before OC vs After OC deltas</li>
+          <li>Added a dedicated 1 Hz LIVE TELEMETRY MONITOR card inside the OC (Experimental) window and fixed all overlapping/scrambled text across OC headers and button bars</li>
+          <li>Added automatic USB peripheral wattage detection and Electricity tab Monitor Power Options (count, size/resolution, refresh rate) reflected live in "Where the power goes" &amp; Total Wall Power</li>
         </ul>
 
         <details class="acc-item earlier-acc">
@@ -701,6 +701,6 @@
   </figure>
 </dialog>
 
-<script src="script.js?v=1.27.V3.5"></script>
+<script src="script.js?v=1.27.V3.6"></script>
 </body>
 </html>
